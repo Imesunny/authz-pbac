@@ -1,0 +1,94 @@
+.documentation {
+  .ant-layout {
+    background-color: #fafafa !important;
+    // min-height: 100vh;
+    max-height: fit-content;
+  }
+  .ant-drawer-body {
+    padding: 0 !important;
+    background-color: #fafafa !important;
+  }
+  
+  .ant-menu {
+    background-color: transparent !important;
+  }
+}
+
+.sidebar {
+  width: 100%;
+  border-right: 1px solid #ccc;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.logo_container {
+  width: 200px;
+  margin-bottom: 20px;
+  img {
+    height: 100%;
+    width: 100%;
+  }
+}
+
+.search {
+  position: sticky;
+  padding: 10px;
+  background-color: white;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgb(204, 204, 204);
+  gap: 5px
+}
+
+.search-content {
+  width: 100%;
+  position: absolute;
+  top: 40px;
+  left: 0;
+  max-height: 50dvh;
+  overflow: auto;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.markdown-body {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6, 
+  strong {
+    color: black; /* Black color for headers */
+  }
+
+  p,
+  ol,
+  li {
+    color: rgb(51, 51, 51); /* Gray color for other text */
+  }
+
+  a {
+    color: blue;
+    text-decoration: underline;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+
+.highlight {
+  background-color: yellow;
+  color: inherit;
+}
+
+.highlight.current {
+  background-color: orange;
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "allow-owner-farm-actions",
+    "content": "permit (principal, action in [Action::\"GET:/v2/health\", Action::\"POST:/v2/farms\", Action::\"GET:/v2/farms\", Action::\"GET:/v2/farms/{farmId}/weather\", Action::\"GET:/v2/farms/{farmId}\", Action::\"PUT:/v2/farms/{farmId}\", Action::\"DELETE:/v2/farms/{farmId}\", Action::\"POST:/v2/farms/{farmId}/device/{deviceId}/qr-code\"], resource) when { principal.assingedRoles.contains(\"OWNER\") };"
+  },
+  {
+    "id": "allow-admin-farm-actions",
+    "content": "permit (principal, action in [Action::\"GET:/v2/health\", Action::\"POST:/v2/farms\", Action::\"GET:/v2/farms\", Action::\"GET:/v2/farms/{farmId}/weather\", Action::\"GET:/v2/farms/{farmId}\", Action::\"PUT:/v2/farms/{farmId}\", Action::\"DELETE:/v2/farms/{farmId}\", Action::\"POST:/v2/farms/{farmId}/device/{deviceId}/qr-code\"], resource) when { principal.assingedRoles.contains(\"ADMIN\") && principal.organisationId == resource.organisationId };"
+  },
+  {
+    "id": "allow-farm-manager-farm-read",
+    "content": "permit (principal, action in [Action::\"GET:/v2/farms\", Action::\"GET:/v2/farms/{farmId}\", Action::\"GET:/v2/farms/{farmId}/weather\"], resource) when { principal.assingedRoles.contains(\"FARM_MANAGER\") && principal.organisationId == resource.organisationId };"
+  },
+  {
+    "id": "allow-farm-manager-farm-update",
+    "content": "permit (principal, action in [Action::\"PUT:/v2/farms/{farmId}\"], resource) when { principal.assingedRoles.contains(\"FARM_MANAGER\") && principal.organisationId == resource.organisationId };"
+  },
+  {
+    "id": "allow-farm-manager-device-qr",
+    "content": "permit (principal, action in [Action::\"POST:/v2/farms/{farmId}/device/{deviceId}/qr-code\"], resource) when { principal.assingedRoles.contains(\"FARM_MANAGER\") && principal.organisationId == resource.organisationId };"
+  },
+  {
+    "id": "allow-agronomist-farm-read",
+    "content": "permit (principal, action in [Action::\"GET:/v2/farms\", Action::\"GET:/v2/farms/{farmId}\", Action::\"GET:/v2/farms/{farmId}/weather\"], resource) when { principal.assingedRoles.contains(\"AGRONOMIST\") && principal.organisationId == resource.organisationId };"
+  },
+  {
+    "id": "allow-viewer-farm-read",
+    "content": "permit (principal, action in [Action::\"GET:/v2/farms\", Action::\"GET:/v2/farms/{farmId}\", Action::\"GET:/v2/farms/{farmId}/weather\"], resource) when { principal.assingedRoles.contains(\"VIEWER\") && principal.organisationId == resource.organisationId };"
+  },
+  {
+    "id": "allow-health-check-all",
+    "content": "permit (principal, action in [Action::\"GET:/v2/health\"], resource) when { true };"
+  }
+] 

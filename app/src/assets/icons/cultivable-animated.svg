@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+  <defs>
+    <linearGradient id="soilGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63" />
+      <stop offset="100%" stop-color="#6D4C41" />
+    </linearGradient>
+    <linearGradient id="cropGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8BC34A" />
+      <stop offset="100%" stop-color="#689F38" />
+    </linearGradient>
+    <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CAF50" />
+      <stop offset="100%" stop-color="#388E3C" />
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes growHorizontal {
+      0% { transform: scaleX(0.9); }
+      50% { transform: scaleX(1); }
+      100% { transform: scaleX(0.9); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+    }
+    .farm-boundary {
+      fill: url(#borderGradient);
+      stroke: #388E3C;
+      stroke-width: 2;
+      animation: pulse 8s ease-in-out infinite;
+      transform-origin: center;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.2));
+    }
+    .soil {
+      fill: url(#soilGradient);
+    }
+    .crop-row {
+      fill: url(#cropGradient);
+      transform-origin: center;
+      animation: growHorizontal 3s ease-in-out infinite;
+    }
+    .crop-row:nth-child(odd) {
+      animation-delay: 0.5s;
+    }
+    .crop-row:nth-child(even) {
+      animation-delay: 1s;
+    }
+  </style>
+  
+  <!-- Farm boundary - rounded square without top handle -->
+  <rect class="farm-boundary" x="15" y="15" width="70" height="70" rx="10" ry="10" />
+  
+  <!-- Base soil -->
+  <rect class="soil" x="20" y="20" width="60" height="60" rx="8" ry="8" />
+  
+  <!-- Cultivated crop rows -->
+  <rect class="crop-row" x="25" y="25" width="50" height="8" rx="2" ry="2" />
+  <rect class="crop-row" x="25" y="40" width="50" height="8" rx="2" ry="2" />
+  <rect class="crop-row" x="25" y="55" width="50" height="8" rx="2" ry="2" />
+  <rect class="crop-row" x="25" y="70" width="50" height="8" rx="2" ry="2" />
+</svg>

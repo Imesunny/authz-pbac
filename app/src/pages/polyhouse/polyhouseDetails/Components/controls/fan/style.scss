@@ -1,0 +1,81 @@
+@import "../../../../../../assets/styles/mixins.scss";
+
+.rotating-fan {
+  .outer-ring {
+    fill: #e5e7eb;
+    stroke-width: 1;
+    stroke: #d1d5db;
+  }
+
+  .fan-blade {
+    fill: #9ca3af;
+    stroke: #6b7280;
+    stroke-width: 0.5;
+  }
+
+  .center-hub {
+    fill: #6b7280;
+  }
+
+  .inner-hub {
+    fill: #4b5563;
+  }
+
+  .core-hub {
+    fill: #9ca3af;
+  }
+}
+
+.fan-system {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  max-width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h5 {
+    color: $grey;
+    text-transform: uppercase;
+  }
+
+  // .fan-header {
+  //   // border: 2px solid;
+  //   // margin-bottom: 10px;
+
+  //   .status {
+  //     display: flex;
+  //     align-items: center;
+  //     gap: 5px;
+
+  //     .indicator {
+  //       width: 10px;
+  //       height: 10px;
+  //       border-radius: 50%;
+  //       &.running {
+  //         background: green;
+  //       }
+  //       &.stopped {
+  //         background: gray;
+  //       }
+  //     }
+
+  //     span {
+  //       font-size: 0.9rem;
+  //       color: #666;
+  //     }
+  //   }
+  // }
+
+  // .fan-container {
+  //   display: flex;
+  //   justify-content: center;
+  //   background: #f8f9fa;
+  //   padding: 15px;
+  //   border-radius: 10px;
+  //   margin-bottom: 15px;
+  // }
+}

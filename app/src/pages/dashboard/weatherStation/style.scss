@@ -1,0 +1,20 @@
+.weather-station-container {
+  height: 85dvh;
+  overflow: auto;
+
+  .ant-card-body {
+    padding: 0px !important;
+    .weather-metrics-container {
+      svg {
+        width: 45px;
+        height: 45px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1150px) {
+  .weather-station-container {
+    height: auto;
+  }
+}

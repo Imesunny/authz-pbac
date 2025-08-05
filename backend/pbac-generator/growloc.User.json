@@ -1,0 +1,180 @@
+[{
+  "_id": {
+    "$oid": "65f179dea1f83de61bd7202f"
+  },
+  "userId": "71238d4a-e071-7079-f0a9-c5baaf0e5f30",
+  "orgs": [
+    {
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "FARM_MANAGER"
+      ]
+    }
+  ],
+  "createdBy": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+  "createdDate": {
+    "$date": "2024-03-13T10:03:10.190Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6596aa0823b06e39e13e454e"
+  },
+  "userId": "4183ed6a-1011-7092-2c1f-7a0d0947a5d5",
+  "orgs": [
+    {
+      "organisationId": "oraa4831aa",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    }
+  ],
+  "createdBy": "4183ed6a-1011-7092-2c1f-7a0d0947a5d5",
+  "createdDate": {
+    "$date": "2024-01-04T12:52:24.166Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65f17af4a1f83de61bd72030"
+  },
+  "userId": "c1b3fd4a-3001-70a5-150b-3dba8372b253",
+  "orgs": [
+    {
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "FARM_MANAGER"
+      ]
+    }
+  ],
+  "createdBy": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+  "createdDate": {
+    "$date": "2024-03-13T10:07:48.774Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65e0598f56d9fae5c61baeca"
+  },
+  "userId": "3183cdca-d001-70bb-47a9-8886e1ab3341",
+  "orgs": [
+    {
+      "organisationId": "or456398df",
+      "assingedRoles": [
+        "ADMIN"
+      ]
+    }
+  ],
+  "createdBy": "6183ed1a-80d1-7005-9442-1932333cf974",
+  "createdDate": {
+    "$date": "2024-02-29T10:16:47.736Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6596b6862eeef39d4114d1f4"
+  },
+  "userId": "f193dd0a-10b1-7044-604e-611551bf5b71",
+  "orgs": [
+    {
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    }
+  ],
+  "createdBy": "f193dd0a-10b1-7044-604e-611551bf5b71",
+  "createdDate": {
+    "$date": "2024-01-04T13:45:42.606Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65f87f178a99420b9228ecc6"
+  },
+  "userId": "f1730daa-c081-7019-0fb7-208ccee4244a",
+  "orgs": [
+    {
+      "organisationId": "ore84b7762",
+      "assingedRoles": [
+        "ADMIN"
+      ]
+    }
+  ],
+  "createdBy": "81e36dba-d051-7060-1e41-3e85cab783ad",
+  "createdDate": {
+    "$date": "2024-03-18T17:51:17.428Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65c39380548a8bb66b317670"
+  },
+  "userId": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+  "orgs": [
+    {
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    }
+  ],
+  "createdBy": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+  "createdDate": {
+    "$date": "2024-02-07T14:28:16.207Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65e5c23490bbb3959fadbc85"
+  },
+  "userId": "c1233d5a-c011-70bf-9e08-e37fa76ee1e8",
+  "orgs": [
+    {
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "AGRONOMIST"
+      ]
+    }
+  ],
+  "createdBy": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+  "createdDate": {
+    "$date": "2024-03-04T12:44:36.122Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "65e0816e89cff3024376f62a"
+  },
+  "userId": "41132d6a-90b1-7013-9402-014464610f38",
+  "orgs": [
+    {
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "FARM_MANAGER"
+      ]
+    }
+  ],
+  "createdBy": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+  "createdDate": {
+    "$date": "2024-02-29T13:06:54.672Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "661538b2288068e0d2511181"
+  },
+  "userId": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+  "createdBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+  "createdDate": {
+    "$date": "2024-04-09T12:46:42.138Z"
+  },
+  "orgs": [
+    {
+      "organisationId": "orcf924daa",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    }
+  ]
+}]

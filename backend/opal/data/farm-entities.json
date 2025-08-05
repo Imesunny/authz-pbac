@@ -1,0 +1,377 @@
+[
+  {
+    "uid": "Application::\"growloc\"",
+    "attrs": {},
+    "parents": []
+  },
+  {
+    "uid": "Organisation::\"or63bcc3a4\"",
+    "attrs": {
+      "organisationId": "or63bcc3a4",
+      "organisationName": "Organisation or63bcc3a4"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"or02de7ab8\"",
+    "attrs": {
+      "organisationId": "or02de7ab8",
+      "organisationName": "Organisation or02de7ab8"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"or6ffec6db\"",
+    "attrs": {
+      "organisationId": "or6ffec6db",
+      "organisationName": "Organisation or6ffec6db"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"or6466198a\"",
+    "attrs": {
+      "organisationId": "or6466198a",
+      "organisationName": "Organisation or6466198a"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"ore84b7762\"",
+    "attrs": {
+      "organisationId": "ore84b7762",
+      "organisationName": "Organisation ore84b7762"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"orcf924daa\"",
+    "attrs": {
+      "organisationId": "orcf924daa",
+      "organisationName": "Organisation orcf924daa"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"ord7b05ad6\"",
+    "attrs": {
+      "organisationId": "ord7b05ad6",
+      "organisationName": "Organisation ord7b05ad6"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "Organisation::\"or6d36a870\"",
+    "attrs": {
+      "organisationId": "or6d36a870",
+      "organisationName": "Organisation or6d36a870"
+    },
+    "parents": [
+      "Application::\"growloc\""
+    ]
+  },
+  {
+    "uid": "User::\"71238d4a-e071-7079-f0a9-c5baaf0e5f30\"",
+    "attrs": {
+      "userId": "71238d4a-e071-7079-f0a9-c5baaf0e5f30",
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "FARM_MANAGER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or5c4b170e\""
+    ]
+  },
+  {
+    "uid": "User::\"4183ed6a-1011-7092-2c1f-7a0d0947a5d5\"",
+    "attrs": {
+      "userId": "4183ed6a-1011-7092-2c1f-7a0d0947a5d5",
+      "organisationId": "oraa4831aa",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"oraa4831aa\""
+    ]
+  },
+  {
+    "uid": "User::\"c1b3fd4a-3001-70a5-150b-3dba8372b253\"",
+    "attrs": {
+      "userId": "c1b3fd4a-3001-70a5-150b-3dba8372b253",
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "FARM_MANAGER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or5c4b170e\""
+    ]
+  },
+  {
+    "uid": "User::\"3183cdca-d001-70bb-47a9-8886e1ab3341\"",
+    "attrs": {
+      "userId": "3183cdca-d001-70bb-47a9-8886e1ab3341",
+      "organisationId": "or456398df",
+      "assingedRoles": [
+        "ADMIN"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or456398df\""
+    ]
+  },
+  {
+    "uid": "User::\"f193dd0a-10b1-7044-604e-611551bf5b71\"",
+    "attrs": {
+      "userId": "f193dd0a-10b1-7044-604e-611551bf5b71",
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or5c4b170e\""
+    ]
+  },
+  {
+    "uid": "User::\"f1730daa-c081-7019-0fb7-208ccee4244a\"",
+    "attrs": {
+      "userId": "f1730daa-c081-7019-0fb7-208ccee4244a",
+      "organisationId": "ore84b7762",
+      "assingedRoles": [
+        "ADMIN"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"ore84b7762\""
+    ]
+  },
+  {
+    "uid": "User::\"31d3fd1a-20f1-703f-9787-fbb713cf7b5f\"",
+    "attrs": {
+      "userId": "31d3fd1a-20f1-703f-9787-fbb713cf7b5f",
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or5c4b170e\""
+    ]
+  },
+  {
+    "uid": "User::\"c1233d5a-c011-70bf-9e08-e37fa76ee1e8\"",
+    "attrs": {
+      "userId": "c1233d5a-c011-70bf-9e08-e37fa76ee1e8",
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "AGRONOMIST"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or5c4b170e\""
+    ]
+  },
+  {
+    "uid": "User::\"41132d6a-90b1-7013-9402-014464610f38\"",
+    "attrs": {
+      "userId": "41132d6a-90b1-7013-9402-014464610f38",
+      "organisationId": "or5c4b170e",
+      "assingedRoles": [
+        "FARM_MANAGER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or5c4b170e\""
+    ]
+  },
+  {
+    "uid": "User::\"a1737d8a-70a1-709d-3202-49a0b592d96c\"",
+    "attrs": {
+      "userId": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+      "organisationId": "orcf924daa",
+      "assingedRoles": [
+        "OWNER"
+      ]
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"orcf924daa\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fmd037a992\"",
+    "attrs": {
+      "farmId": "fmd037a992",
+      "organisationId": "or63bcc3a4",
+      "name": "Igatpuri",
+      "area": 9877,
+      "cultivableArea": 9899,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or63bcc3a4\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fmbc7af3bd\"",
+    "attrs": {
+      "farmId": "fmbc7af3bd",
+      "organisationId": "or02de7ab8",
+      "name": "New Device farm",
+      "area": 120,
+      "cultivableArea": 234,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or02de7ab8\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fmc4687a7d\"",
+    "attrs": {
+      "farmId": "fmc4687a7d",
+      "organisationId": "or6ffec6db",
+      "name": "Farm3",
+      "area": 1200,
+      "cultivableArea": 1200,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or6ffec6db\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fmf71929b4\"",
+    "attrs": {
+      "farmId": "fmf71929b4",
+      "organisationId": "or6466198a",
+      "name": "farm11223",
+      "area": 500,
+      "cultivableArea": 500,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or6466198a\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fmda531101\"",
+    "attrs": {
+      "farmId": "fmda531101",
+      "organisationId": "or02de7ab8",
+      "name": "Test pune farm",
+      "area": 233,
+      "cultivableArea": 342,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or02de7ab8\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fm22b3c3f4\"",
+    "attrs": {
+      "farmId": "fm22b3c3f4",
+      "organisationId": "ore84b7762",
+      "name": "farm12",
+      "area": 999,
+      "cultivableArea": 67,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"ore84b7762\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fmdb11f6a5\"",
+    "attrs": {
+      "farmId": "fmdb11f6a5",
+      "organisationId": "orcf924daa",
+      "name": "Farm",
+      "area": 500,
+      "cultivableArea": 500,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"orcf924daa\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fm6b51cc34\"",
+    "attrs": {
+      "farmId": "fm6b51cc34",
+      "organisationId": "ord7b05ad6",
+      "name": "Farm1",
+      "area": 67,
+      "cultivableArea": 8,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"ord7b05ad6\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fm984fdbb2\"",
+    "attrs": {
+      "farmId": "fm984fdbb2",
+      "organisationId": "or6d36a870",
+      "name": "Test Farm",
+      "area": 200,
+      "cultivableArea": 23,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or6d36a870\""
+    ]
+  },
+  {
+    "uid": "Farm::\"fm22049822\"",
+    "attrs": {
+      "farmId": "fm22049822",
+      "organisationId": "or02de7ab8",
+      "name": "dummy farm",
+      "area": 1000,
+      "cultivableArea": 1000,
+      "state": "DRAFT"
+    },
+    "parents": [
+      "Application::\"growloc\"",
+      "Organisation::\"or02de7ab8\""
+    ]
+  }
+]

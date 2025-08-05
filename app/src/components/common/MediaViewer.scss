@@ -1,0 +1,160 @@
+.media-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.75);
+  padding: 1rem;
+  
+  .viewer-container {
+    position: relative;
+    max-width: 80rem;
+    width: 100%;
+    
+    .close-button {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 10;
+      padding: 0.5rem;
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.7);
+      }
+      
+      .close-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+    
+    .content-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  
+  .image-viewer {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  .video-viewer {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  .pdf-viewer {
+    width: 100%;
+    max-width: 72rem;
+    height: 80vh;
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    iframe {
+      width: 100%;
+      height: 100%;
+      border-radius: 0.5rem;
+      border: none;
+    }
+  }
+  
+  .file-download-viewer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    
+    .file-icon {
+      width: 5rem;
+      height: 5rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+    
+    .file-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+    
+    .file-description {
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .download-button {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+      background-color: #2563eb;
+      color: white;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: #1d4ed8;
+      }
+      
+      .download-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-right: 0.5rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .media-viewer {
+    padding: 0.5rem;
+    
+    .viewer-container {
+      .close-button {
+        top: 0.5rem;
+        right: 0.5rem;
+      }
+    }
+    
+    .image-viewer,
+    .video-viewer {
+      max-height: 90vh;
+    }
+    
+    .pdf-viewer {
+      height: 90vh;
+    }
+    
+    .file-download-viewer {
+      padding: 2rem;
+      
+      .file-title {
+        font-size: 1.125rem;
+      }
+    }
+  }
+} 

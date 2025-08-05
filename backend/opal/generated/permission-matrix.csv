@@ -1,0 +1,163 @@
+Permission Name,REAL Database Entity,HTTP Verb,HTTP URL,OWNER,ADMIN,FARM_MANAGER,AGRONOMIST,VIEWER
+Health Check,System,GET,/v2/health,allow,allow,allow,allow,allow
+Create Farm,Farm,POST,/v2/farms,allow,allow,deny,deny,deny
+Get All Farms,Farm,GET,/v2/farms,allow,allow,allow,allow,allow
+Get Farm Weather,Farm,GET,/v2/farms/{farmId}/weather,allow,allow,allow,allow,allow
+Get Farm,Farm,GET,/v2/farms/{farmId},allow,allow,allow,allow,allow
+Update Farm,Farm,PUT,/v2/farms/{farmId},allow,allow,allow,deny,deny
+Delete Farm,Farm,DELETE,/v2/farms/{farmId},allow,allow,deny,deny,deny
+Create Device QR,Farm,POST,/v2/farms/{farmId}/device/{deviceId}/qr-code,allow,allow,allow,deny,deny
+Create User,User,POST,/v2/users,allow,allow,deny,deny,deny
+Get Organization Users,User,GET,/v2/users,allow,allow,allow,allow,allow
+Get User,User,GET,/v2/users/{userId},allow,allow,allow,allow,allow
+Update User,User,PUT,/v2/users/{userId},allow,allow,allow,deny,deny
+Delete User,User,DELETE,/v2/users/{userId},allow,allow,deny,deny,deny
+Get Analytics,Analytics,GET,/v2/analytics,allow,allow,allow,allow,allow
+Get Farm Metrics,Analytics,GET,/v2/analytics/farm/{farmId}/metrics,allow,allow,allow,allow,allow
+Get Zone Sensors Data,Analytics,GET,/v2/analytics/{zoneId}/parameters/{parameterId},allow,allow,allow,allow,allow
+Get Sensors Data,Analytics,GET,/v2/analytics/sensor-data/{sensorId},allow,allow,allow,allow,allow
+Get VPD Data,Analytics,GET,/v2/analytics/sensor-data/vpd/sensor/{sensorId}/{zoneId},allow,allow,allow,allow,allow
+Get Harvested Breakup,Analytics,GET,/v2/analytics/harvesteed-breakup/{id},allow,allow,allow,allow,allow
+Get Farm Utilization by Stages,Analytics,GET,/v2/analytics/farm-utilization-based-on-stages/{id},allow,allow,allow,allow,allow
+Get Farm Utilization by Crops,Analytics,GET,/v2/analytics/farm-utilization-based-on-crops/{id},allow,allow,allow,allow,allow
+Get Mortality Rate,Analytics,GET,/v2/analytics/mortality-rate/{id},allow,allow,allow,allow,allow
+Get Task TAT,Analytics,GET,/v2/analytics/task-tat/{id},allow,allow,allow,allow,allow
+Get Initial Graph Data,Analytics,GET,/v2/analytics/parameters/{zoneId},allow,allow,allow,allow,allow
+Get Farm NDVI,Analytics,GET,/v2/analytics/farms/{farmId}/ndvi,allow,allow,allow,allow,allow
+Get Farm NDVI History,Analytics,GET,/v2/analytics/farms/{farmId}/ndvi/history,allow,allow,allow,allow,allow
+Get Farm NDVI Images,Analytics,GET,/v2/analytics/farms/{farmId}/ndvi/images,allow,allow,allow,allow,allow
+Get Farm Layer,Analytics,GET,/v2/analytics/farms/{farmId},allow,allow,allow,allow,allow
+Get Farm Irrigation Prediction,Analytics,GET,/v2/analytics/farms/{farmId}/irrigation-prediction,allow,allow,allow,allow,allow
+Create Product,Product,POST,/v2/products,allow,allow,deny,deny,deny
+Get All Products,Product,GET,/v2/products,allow,allow,allow,allow,allow
+Update Product,Product,PUT,/v2/products/{id},allow,allow,deny,deny,deny
+Delete Product,Product,DELETE,/v2/products/{id},allow,allow,deny,deny,deny
+Approve Product,Product,GET,/v2/products/admin/approve,allow,allow,deny,deny,deny
+Create Product Category,ProductCategory,POST,/v2/product-categories,allow,allow,deny,deny,deny
+Get All Product Categories,ProductCategory,GET,/v2/product-categories,allow,allow,allow,allow,allow
+Update Product Category,ProductCategory,PUT,/v2/product-categories/{id},allow,allow,deny,deny,deny
+Delete Product Category,ProductCategory,DELETE,/v2/product-categories/{id},allow,allow,deny,deny,deny
+Create Sub Category,ProductSubCategory,POST,/v2/product-categories/{productCategoryId}/sub-category,allow,allow,deny,deny,deny
+Get Sub Categories,ProductSubCategory,GET,/v2/products/sub-category,allow,allow,allow,allow,allow
+Create Crop,Crop,POST,/v2/crops,allow,allow,allow,allow,deny
+Get All Crops,Crop,GET,/v2/crops,allow,allow,allow,allow,allow
+Update Crop,Crop,PUT,/v2/crops/{id},allow,allow,allow,allow,deny
+Delete Crop,Crop,DELETE,/v2/crops/{id},allow,allow,allow,deny,deny
+Create Task,Task,POST,/v2/tasks,allow,allow,allow,allow,deny
+Get All Tasks,Task,GET,/v2/tasks,allow,allow,allow,allow,allow
+Get Task,Task,GET,/v2/tasks/{id},allow,allow,allow,allow,allow
+Update Task,Task,PUT,/v2/tasks/{id},allow,allow,allow,allow,deny
+Delete Task,Task,DELETE,/v2/tasks/{id},allow,allow,allow,deny,deny
+Get Task History,Task,GET,/v2/tasks/history,allow,allow,allow,allow,allow
+Create Inventory,Inventory,POST,/v2/inventories,allow,allow,allow,deny,deny
+Get All Inventories,Inventory,GET,/v2/inventories,allow,allow,allow,allow,allow
+Get Inventory,Inventory,GET,/v2/inventories/{id},allow,allow,allow,allow,allow
+Update Inventory,Inventory,PUT,/v2/inventories/{id},allow,allow,allow,deny,deny
+Delete Inventory,Inventory,DELETE,/v2/inventories/{id},allow,allow,allow,deny,deny
+Create Workflow,Workflow,POST,/v2/workflow,allow,allow,allow,deny,deny
+Get All Workflows,Workflow,GET,/v2/workflow,allow,allow,allow,allow,allow
+Get Workflow,Workflow,GET,/v2/workflow/{id},allow,allow,allow,allow,allow
+Update Workflow,Workflow,PUT,/v2/workflow/{id},allow,allow,allow,deny,deny
+Delete Workflow,Workflow,DELETE,/v2/workflow/{id},allow,allow,allow,deny,deny
+Create Workflow Instance,WorkflowInstance,POST,/v2/workflow/instances,allow,allow,allow,allow,deny
+Get All Workflow Instances,WorkflowInstance,GET,/v2/workflow/instances,allow,allow,allow,allow,allow
+Get Workflow Instance,WorkflowInstance,GET,/v2/workflow/instances/{id},allow,allow,allow,allow,allow
+Update Workflow Instance,WorkflowInstance,PUT,/v2/workflow/instances/{id},allow,allow,allow,allow,deny
+Delete Workflow Instance,WorkflowInstance,DELETE,/v2/workflow/instances/{id},allow,allow,allow,deny,deny
+Create Device Workflow,DeviceWorkflow,POST,/v2/device-workflow,allow,allow,allow,deny,deny
+Get All Device Workflows,DeviceWorkflow,GET,/v2/device-workflow,allow,allow,allow,allow,allow
+Get Device Workflow,DeviceWorkflow,GET,/v2/device-workflow/{id},allow,allow,allow,allow,allow
+Update Device Workflow,DeviceWorkflow,PUT,/v2/device-workflow/{id},allow,allow,allow,deny,deny
+Delete Device Workflow,DeviceWorkflow,DELETE,/v2/device-workflow/{id},allow,allow,allow,deny,deny
+Create Device Workflow Step,DeviceWorkflowStep,POST,/v2/device-workflow/steps,allow,allow,allow,deny,deny
+Get All Device Workflow Steps,DeviceWorkflowStep,GET,/v2/device-workflow/steps,allow,allow,allow,allow,allow
+Get Device Workflow Step,DeviceWorkflowStep,GET,/v2/device-workflow/steps/{id},allow,allow,allow,allow,allow
+Update Device Workflow Step,DeviceWorkflowStep,PUT,/v2/device-workflow/steps/{id},allow,allow,allow,deny,deny
+Delete Device Workflow Step,DeviceWorkflowStep,DELETE,/v2/device-workflow/steps/{id},allow,allow,allow,deny,deny
+Create Sensor,Sensor,POST,/v2/sensors,allow,allow,allow,deny,deny
+Get All Sensors,Sensor,GET,/v2/sensors,allow,allow,allow,allow,allow
+Get Sensor,Sensor,GET,/v2/sensors/{id},allow,allow,allow,allow,allow
+Update Sensor,Sensor,PUT,/v2/sensors/{id},allow,allow,allow,deny,deny
+Delete Sensor,Sensor,DELETE,/v2/sensors/{id},allow,allow,allow,deny,deny
+Get Sensor Data,SensorData,GET,/v2/sensor-data,allow,allow,allow,allow,allow
+Get Sensor Parameter,SensorParameter,GET,/v2/sensors/parameters,allow,allow,allow,allow,allow
+Create Alert Config,AlertConfig,POST,/v2/alert-configs,allow,allow,allow,deny,deny
+Get All Alert Configs,AlertConfig,GET,/v2/alert-configs,allow,allow,allow,allow,allow
+Get Alert Config,AlertConfig,GET,/v2/alert-configs/{id},allow,allow,allow,allow,allow
+Update Alert Config,AlertConfig,PUT,/v2/alert-configs/{id},allow,allow,allow,deny,deny
+Delete Alert Config,AlertConfig,DELETE,/v2/alert-configs/{id},allow,allow,allow,deny,deny
+Get Alerts,Alert,GET,/v2/alerts,allow,allow,allow,allow,allow
+Create Channel,Channel,POST,/v2/channels,allow,allow,allow,deny,deny
+Get All Channels,Channel,GET,/v2/channels,allow,allow,allow,allow,allow
+Get Channel,Channel,GET,/v2/channels/{id},allow,allow,allow,allow,allow
+Update Channel,Channel,PUT,/v2/channels/{id},allow,allow,allow,deny,deny
+Delete Channel,Channel,DELETE,/v2/channels/{id},allow,allow,allow,deny,deny
+Create Organisation,Organisation,POST,/v2/organisations,allow,allow,deny,deny,deny
+Get All Organisations,Organisation,GET,/v2/organisations,allow,allow,allow,allow,allow
+Get Organisation,Organisation,GET,/v2/organisations/{id},allow,allow,allow,allow,allow
+Update Organisation,Organisation,PUT,/v2/organisations/{id},allow,allow,allow,deny,deny
+Delete Organisation,Organisation,DELETE,/v2/organisations/{id},allow,allow,deny,deny,deny
+Create Sale Order,SaleOrder,POST,/v2/farms/{farmId}/sales,allow,allow,allow,deny,deny
+Get All Sale Orders,SaleOrder,GET,/v2/farms/{farmId}/sales,allow,allow,allow,allow,allow
+Get Sale Order,SaleOrder,GET,/v2/farms/{farmId}/sales/{saleId},allow,allow,allow,allow,allow
+Update Sale Order,SaleOrder,PATCH,/v2/farms/{farmId}/sales/{saleId},allow,allow,allow,deny,deny
+Delete Sale Order,SaleOrder,DELETE,/v2/farms/{farmId}/sales/{saleId},allow,allow,allow,deny,deny
+Get Sale Invoice,SaleInvoice,GET,/v2/farms/{farmId}/sales/invoice,allow,allow,allow,allow,allow
+Get Sale Invoice by ID,SaleInvoice,GET,/v2/farms/{farmId}/sales/invoice/{saleId},allow,allow,allow,allow,allow
+Update Sale Invoice,SaleInvoice,PATCH,/v2/farms/{farmId}/sales/invoice/{saleId},allow,allow,allow,deny,deny
+Convert Sale to Invoice,SaleOrder,GET,/v2/farms/{farmId}/sales/convert/{saleId},allow,allow,allow,deny,deny
+Create Customer,Customer,POST,/v2/sales/customers,allow,allow,allow,deny,deny
+Get Customer,Customer,GET,/v2/sales/customers/{customerId},allow,allow,allow,allow,allow
+Update Customer,Customer,PATCH,/v2/sales/customers/{customerId},allow,allow,allow,deny,deny
+Get All Customers,Customer,GET,/v2/sales/customers,allow,allow,allow,allow,allow
+Delete Customer,Customer,DELETE,/v2/sales/customers/{customerId},allow,allow,allow,deny,deny
+Create Cost Management,CostManagement,GET,/v2/cost-management/{farmId},allow,allow,allow,allow,allow
+Create Polyhouse,Polyhouse,POST,/v2/farms/{farmId}/polyhouses,allow,allow,allow,deny,deny
+Get All Polyhouses,Polyhouse,GET,/v2/farms/{farmId}/polyhouses,allow,allow,allow,allow,allow
+Get Polyhouse,Polyhouse,GET,/v2/farms/{farmId}/polyhouses/{polyhouseId},allow,allow,allow,allow,allow
+Update Polyhouse,Polyhouse,PUT,/v2/farms/{farmId}/polyhouses/{polyhouseId},allow,allow,allow,deny,deny
+Delete Polyhouse,Polyhouse,DELETE,/v2/farms/{farmId}/polyhouses/{polyhouseId},allow,allow,allow,deny,deny
+Create Zone,Zone,POST,/v2/farms/{farmId}/polyhouses/{polyhouseId}/zones,allow,allow,allow,deny,deny
+Get All Zones,Zone,GET,/v2/farms/{farmId}/polyhouses/{polyhouseId}/zones,allow,allow,allow,allow,allow
+Get Zone,Zone,GET,/v2/farms/{farmId}/polyhouses/{polyhouseId}/zones/{zoneId},allow,allow,allow,allow,allow
+Update Zone,Zone,PUT,/v2/farms/{farmId}/polyhouses/{polyhouseId}/zones/{zoneId},allow,allow,allow,deny,deny
+Delete Zone,Zone,DELETE,/v2/farms/{farmId}/polyhouses/{polyhouseId}/zones/{zoneId},allow,allow,allow,deny,deny
+Create Nursery,Nursery,POST,/v2/farms/{farmId}/polyhouses/{polyhouseId}/nurseries,allow,allow,allow,deny,deny
+Get All Nurseries,Nursery,GET,/v2/farms/{farmId}/polyhouses/{polyhouseId}/nurseries,allow,allow,allow,allow,allow
+Get Nursery,Nursery,GET,/v2/farms/{farmId}/polyhouses/{polyhouseId}/nurseries/{nurseryId},allow,allow,allow,allow,allow
+Update Nursery,Nursery,PUT,/v2/farms/{farmId}/polyhouses/{polyhouseId}/nurseries/{nurseryId},allow,allow,allow,deny,deny
+Delete Nursery,Nursery,DELETE,/v2/farms/{farmId}/polyhouses/{polyhouseId}/nurseries/{nurseryId},allow,allow,allow,deny,deny
+Create Reservoir,Reservoir,POST,/v2/farms/{farmId}/reservoirs,allow,allow,allow,deny,deny
+Get All Reservoirs,Reservoir,GET,/v2/farms/{farmId}/reservoirs,allow,allow,allow,allow,allow
+Get Reservoir,Reservoir,GET,/v2/farms/{farmId}/reservoirs/{reservoirId},allow,allow,allow,allow,allow
+Update Reservoir,Reservoir,PUT,/v2/farms/{farmId}/reservoirs/{reservoirId},allow,allow,allow,deny,deny
+Delete Reservoir,Reservoir,DELETE,/v2/farms/{farmId}/reservoirs/{reservoirId},allow,allow,allow,deny,deny
+Create Device,Device,POST,/v2/farms/{farmId}/devices,allow,allow,allow,deny,deny
+Get All Devices,Device,GET,/v2/farms/{farmId}/devices,allow,allow,allow,allow,allow
+Get Device,Device,GET,/v2/farms/{farmId}/devices/{deviceId},allow,allow,allow,allow,allow
+Update Device,Device,PUT,/v2/farms/{farmId}/devices/{deviceId},allow,allow,allow,deny,deny
+Delete Device,Device,DELETE,/v2/farms/{farmId}/devices/{deviceId},allow,allow,allow,deny,deny
+Get Device Config,Device,GET,/v2/devices/{deviceId}/config,allow,allow,allow,allow,allow
+Update Device Config,Device,PUT,/v2/devices/{deviceId}/config,allow,allow,allow,deny,deny
+Get Device Control,Device,GET,/v2/controls,allow,allow,allow,allow,allow
+Update Device Control,Device,PUT,/v2/controls,allow,allow,allow,deny,deny
+Create Preferences,Preferences,POST,/v2/preferences,allow,allow,allow,deny,deny
+Get Preferences,Preferences,GET,/v2/preferences,allow,allow,allow,allow,allow
+Update Preferences,Preferences,PUT,/v2/preferences,allow,allow,allow,deny,deny
+Create Default Unit,DefaultUnit,POST,/v2/default-units,allow,allow,allow,deny,deny
+Get All Default Units,DefaultUnit,GET,/v2/default-units,allow,allow,allow,allow,allow
+Update Default Unit,DefaultUnit,PUT,/v2/default-units/{id},allow,allow,allow,deny,deny
+Delete Default Unit,DefaultUnit,DELETE,/v2/default-units/{id},allow,allow,allow,deny,deny
+Create Unit Conversion,UnitConversion,POST,/v2/units,allow,allow,allow,deny,deny
+Get All Unit Conversions,UnitConversion,GET,/v2/units,allow,allow,allow,allow,allow
+Update Unit Conversion,UnitConversion,PUT,/v2/units/{id},allow,allow,allow,deny,deny
+Delete Unit Conversion,UnitConversion,DELETE,/v2/units/{id},allow,allow,allow,deny,deny
+Create Audit Log,AuditLog,POST,/v2/audit-logs,allow,allow,allow,deny,deny
+Get All Audit Logs,AuditLog,GET,/v2/audit-logs,allow,allow,allow,allow,allow
+Get Audit Log,AuditLog,GET,/v2/audit-logs/{id},allow,allow,allow,allow,allow
+Create Auth,Auth,POST,/v2/auth,allow,allow,allow,allow,allow
+Login Auth,Auth,POST,/v2/auth/login,allow,allow,allow,allow,allow
+Logout Auth,Auth,POST,/v2/auth/logout,allow,allow,allow,allow,allow
+Refresh Token,Auth,POST,/v2/auth/refresh,allow,allow,allow,allow,allow
+Create SSE,SSE,GET,/v2/sse,allow,allow,allow,allow,allow
+Create Webhook,Webhook,POST,/v2/webhook,allow,allow,allow,allow,allow

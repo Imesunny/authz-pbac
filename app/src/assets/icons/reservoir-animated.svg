@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+  <defs>
+    <linearGradient id="reservoirGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B3E5FC" />
+      <stop offset="40%" stop-color="#4FC3F7" />
+      <stop offset="100%" stop-color="#0288D1" />
+    </linearGradient>
+    <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80CBC4" />
+      <stop offset="100%" stop-color="#4DB6AC" />
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes waveMove {
+      0% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      100% { transform: translateX(-3px); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+    }
+    .container {
+      fill: url(#reservoirGradient);
+      stroke: #0277BD;
+      stroke-width: 2;
+      animation: pulse 8s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .mountain {
+      fill: url(#mountainGradient);
+    }
+    .wave {
+      fill: none;
+      stroke: #B3E5FC;
+      stroke-width: 0.8;
+      opacity: 0.7;
+      animation: waveMove 4s ease-in-out infinite;
+    }
+    .cloud {
+      fill: white;
+      opacity: 0.8;
+    }
+  </style>
+  
+  <!-- Single container with rounded corners -->
+  <rect class="container" x="15" y="15" width="70" height="70" rx="10" ry="10" />
+  
+  <!-- Mountains integrated into the top portion -->
+  <path class="mountain" d="M15,50 L25,35 L35,45 L45,30 L55,40 L65,25 L75,35 L85,25 L85,50 Z" />
+  
+  <!-- Small cloud -->
+  <path class="cloud" d="M30,25 Q35,20 40,25 L40,28 L30,28 Z" />
+  
+  <!-- Water waves across the bottom portion -->
+  <path class="wave" d="M20,55 Q30,52 40,55 Q50,58 60,55 Q70,52 80,55" />
+  <path class="wave" d="M20,65 Q30,62 40,65 Q50,68 60,65 Q70,62 80,65" style="animation-delay: 1s;" />
+  <path class="wave" d="M20,75 Q30,72 40,75 Q50,78 60,75 Q70,72 80,75" style="animation-delay: 2s;" />
+</svg>

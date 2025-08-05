@@ -1,0 +1,485 @@
+@import "../../../assets/styles/mixins.scss";
+
+// Main workflow container styling
+.add-update-device-workflow {
+  height: calc(100vh - 175px);
+
+  // Card header customization
+  .ant-card-head {
+    padding: 0 15px !important;
+  }
+
+  // Input field styling
+  .common-input {
+    height: 40px !important;
+  }
+
+  .input-workflow-name {
+    width: 250px;
+  }
+
+  // Header actions
+  .workflow-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  // Main layout container
+  .workflow-container {
+    display: flex;
+    height: calc(100vh - 175px);
+  }
+
+  // Sidebar styling
+  .workflow-sidebar {
+    width: 300px;
+
+    &.left-sidebar {
+      border-right: 1.5px solid rgba(0, 0, 0, 0.05);
+    }
+
+    &.right-sidebar {
+      border-left: 1.5px solid rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  // Sidebar header
+  .sidebar-header {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .sidebar-title {
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .close-sidebar-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  // Sidebar content area
+  .sidebar-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  // Step list styling
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-item {
+    padding: 7px;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--primary-light);
+    }
+
+    &.step-item-selected {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // Main content area
+  .workflow-main-content {
+    flex-grow: 1;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &.expanded {
+      width: calc(100% - 300px); // Full width minus left sidebar
+    }
+  }
+
+  // Form styling
+  .sidebar-form {
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .step-config-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+  }
+
+  .full-width-select {
+    width: 100%;
+  }
+
+  .form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+
+    .save-step-button {
+      padding: 18px 0 !important;
+    }
+
+    .cancel-button {
+      padding: 18px 0 !important;
+    }
+  }
+}
+
+// React Flow specific styling
+.workflow-container {
+  width: 100%;
+  background: #f8fafc;
+
+  .react-flow__node {
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+
+    &-default {
+      background: white;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+    }
+
+    &.dragging {
+      opacity: 0.8;
+      cursor: grabbing;
+    }
+
+    &:hover {
+      cursor: grab;
+    }
+  }
+
+  .react-flow__handle {
+    width: 8px;
+    height: 8px;
+    background: #94a3b8;
+  }
+
+  .react-flow__edge-path {
+    stroke: #94a3b8;
+    stroke-width: 2;
+  }
+}
+
+// Workflow controls styling
+.workflow-controls {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 10px;
+}
+
+.workflow-control-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+
+  &:active {
+    background: #f1f5f9;
+    transform: translateY(1px);
+  }
+}
+.control-icon {
+  color: var(--primary-dark);
+}
+
+.start-node {
+  padding: 8px;
+  background: white;
+  color: var(--primary-dark);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+  cursor: default;
+  border: 1px solid var(--primary);
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .icon-container {
+    background: var(--primary-light);
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+
+    .main-control-icon {
+      color: var(--primary-dark);
+    }
+  }
+
+  .node-label {
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .node-handle {
+    bottom: -8px;
+    background: white;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--primary);
+
+    &:hover {
+      background: var(--primary);
+    }
+  }
+}
+
+.instance-node {
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid #e6e6e6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  min-width: 250px;
+
+  &.is-loading {
+    border-color: #1890ff;
+    background: #e6f7ff;
+    animation: pulse 2s infinite;
+  }
+
+  &.is-success {
+    border-color: #52c41a;
+    background: #f6ffed;
+  }
+
+  &.is-error {
+    border-color: #ff4d4f;
+    background: #fff2f0;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .icon-wrapper {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    width: 40px;
+  }
+
+  .content-wrapper {
+    flex: 1;
+
+    .label {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .sub-label {
+      font-size: 13px;
+      color: #666;
+    }
+  }
+
+  .handle {
+    width: 10px;
+    height: 10px;
+    background: white;
+    border: 2px solid var(--primary);
+
+    &:hover {
+      background: var(--primary);
+    }
+
+    &.handle-top {
+      top: -8px;
+    }
+
+    &.handle-bottom {
+      bottom: -8px;
+    }
+  }
+}
+.workflow-grid {
+  margin-top: 16px;
+
+  .workflow-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+    background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-color: var(--primary-light);
+
+      .ant-card-meta-title {
+        color: var(--primary);
+      }
+
+      .workflow-info {
+        .main-control {
+          background: var(--primary-light);
+          color: var(--primary-dark);
+          transform: scale(1.02);
+        }
+      }
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--primary) 0%,
+        var(--primary-light) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .ant-card-meta-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.3s ease;
+    }
+
+    .workflow-card-content {
+      .workflow-info {
+        margin-bottom: 12px;
+
+        .main-control {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 6px 12px;
+          background: #f5f5f5;
+          border-radius: 16px;
+          font-size: 13px;
+          color: #666;
+          transition: all 0.3s ease;
+
+          .control-icon {
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+
+      .workflow-stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid #f0f0f0;
+
+        .stat-item {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          color: rgba(0, 0, 0, 0.45);
+          font-size: 12px;
+
+          .stat-icon {
+            width: 14px;
+            height: 14px;
+            opacity: 0.5;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(24, 144, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(24, 144, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(24, 144, 255, 0);
+  }
+}

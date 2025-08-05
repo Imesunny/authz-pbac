@@ -1,0 +1,23 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /opt/growloc/service-platform/dist
+    overwrite: true
+file_exists_behavior: OVERWRITE # DISALLOW|OVERWRITE|RETAIN
+
+hooks:
+  BeforeInstall:
+    - location: scripts/clean.sh
+      runas: growloc
+  AfterInstall:
+    - location: scripts/build.sh
+      runas: growloc
+  ApplicationStart:
+    - location: scripts/applicationStart.sh
+      timeout: 300
+      runas: growloc
+  ApplicationStop:
+    - location: scripts/applicationStop.sh
+      timeout: 300
+      runas: growloc

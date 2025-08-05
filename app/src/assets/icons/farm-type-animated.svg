@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+  <defs>
+    <linearGradient id="fieldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8BC34A" />
+      <stop offset="100%" stop-color="#689F38" />
+    </linearGradient>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64B5F6" />
+      <stop offset="100%" stop-color="#42A5F5" />
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes waveHorizontal {
+      0% { transform: scaleX(0.95) translateX(-2px); }
+      50% { transform: scaleX(1.05) translateX(2px); }
+      100% { transform: scaleX(0.95) translateX(-2px); }
+    }
+    @keyframes shine {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .sky {
+      fill: url(#skyGradient);
+    }
+    .field {
+      fill: url(#fieldGradient);
+    }
+    .crop-row {
+      fill: #33691E;
+      transform-origin: center;
+      animation: waveHorizontal 3s ease-in-out infinite;
+    }
+    .sun {
+      fill: #FFEB3B;
+      animation: shine 4s ease-in-out infinite;
+    }
+    .horizon {
+      fill: none;
+      stroke: #33691E;
+      stroke-width: 0.5;
+    }
+  </style>
+  
+  <!-- Sky portion -->
+  <rect class="sky" x="10" y="10" width="80" height="30" rx="3" ry="3" />
+  
+  <!-- Sun -->
+  <circle class="sun" cx="75" cy="20" r="6" />
+  
+  <!-- Field portion -->
+  <rect class="field" x="10" y="40" width="80" height="50" rx="3" ry="3" />
+  
+  <!-- Horizon lines to create perspective -->
+  <line class="horizon" x1="10" y1="50" x2="90" y2="50" />
+  <line class="horizon" x1="10" y1="60" x2="90" y2="60" />
+  <line class="horizon" x1="10" y1="70" x2="90" y2="70" />
+  <line class="horizon" x1="10" y1="80" x2="90" y2="80" />
+  
+  <!-- Crop rows in organized pattern with horizontal wave animation -->
+  <rect class="crop-row" x="15" y="45" width="70" height="3" rx="1" ry="1" />
+  <rect class="crop-row" x="15" y="55" width="70" height="3" rx="1" ry="1" style="animation-delay: 0.2s" />
+  <rect class="crop-row" x="15" y="65" width="70" height="3" rx="1" ry="1" style="animation-delay: 0.4s" />
+  <rect class="crop-row" x="15" y="75" width="70" height="3" rx="1" ry="1" style="animation-delay: 0.6s" />
+  <rect class="crop-row" x="15" y="85" width="70" height="3" rx="1" ry="1" style="animation-delay: 0.8s" />
+</svg>

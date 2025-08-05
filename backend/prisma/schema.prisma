@@ -1,0 +1,1106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = "mongodb+srv://service:eur2PpvAl4VjXvVF@api-server-sandbox.nftfoav.mongodb.net/growloc?retryWrites=true&w=majority&appName=api-server-sandbox"
+}
+
+type germinationMethod {
+  type   String
+  stages stage[]
+}
+
+type stage {
+  name       String
+  duration   String
+  order      String
+  parameters parameter[]
+}
+
+type parameter {
+  name  String
+  value String
+  unit  String
+}
+
+model Crop {
+  id                 String              @id @default(auto()) @map("_id") @db.ObjectId
+  name               String
+  variety            String
+  scientificName     String
+  germinationMethods germinationMethod[]
+  createdBy          String
+  updatedBy          String
+  createdDate        DateTime
+  updatedDate        DateTime
+}
+
+enum ParameterDataType {
+  integer
+  float
+  string
+  object
+}
+
+type SensorParameter {
+  parameterId   String
+  uiLabel       String
+  visiblity     String
+  description   String?
+  defaultValue  String
+  minValue      String?
+  maxValue      String?
+  currentValue  String?
+  setting       Json?
+  isWriteable   Boolean
+  isSchedule    Boolean?
+  scheduleCount Int?
+  maxSchedule   Int?
+  schedule      Json?
+  isGraph       Boolean?
+  unit          String?
+  readDataType  ParameterDataType
+  writeDataType ParameterDataType
+  preferredUnit String?
+}
+
+model Sensor {
+  id               String            @id @default(auto()) @map("_id") @db.ObjectId
+  sensorId         String            @unique
+  deviceId         String?
+  sensorComponent  String
+  version          String
+  iotDeviceVersion String
+  provider         String
+  category         String
+  zoneId           String?
+  isManual         Boolean?
+  organisationId   String?
+  location         String?
+  createdBy        String
+  updatedBy        String?
+  createdDate      DateTime
+  updatedDate      DateTime?
+  parameters       SensorParameter[]
+  properties       SensorProperties?
+}
+
+type SensorProperties {
+  depth     String?
+}
+
+type parameters {
+  parameterId String
+  value       Json?
+  setting     Json?
+  schedule    Json?
+}
+
+model SensorTimeSeries {
+  id             String       @id @default(auto()) @map("_id") @db.ObjectId
+  deviceId       String
+  farmId         String
+  sensorId       String
+  zoneId         String?
+  organisationId String
+  packetId       String
+  eventId        String
+  iotTimestamp   Int
+  sensorType     String
+  createdOn      DateTime
+  data           parameters[]
+}
+
+model VPDTimeSeries {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  deviceId       String
+  farmId         String
+  zoneId         String?
+  sensorId       String?
+  value          Float
+  organisationId String
+  packetId       String
+  iotTimestamp   Int
+  createdOn      DateTime
+}
+
+//farm  device-> state
+enum State {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+  DRAFT
+}
+
+type device {
+  deviceId               String
+  name                   String?
+  description            String?
+  status                 String?
+  lastPingPacketReceived DateTime?
+  state                  State     @default(DRAFT)
+}
+
+type zone {
+  name             String
+  zoneId           String
+  systemType       String
+  area             Float
+  growingArea      growingArea
+  zoneUtilisation  String?
+  activeLifeCycles Int?
+  createdBy        String?
+  updatedBy        String?
+  createdDate      DateTime?
+  updatedDate      DateTime?
+  color            String?
+  properties       properties?
+}
+
+// type germination {
+//   wateringType     String
+//   wateringSchedule String
+//   area             Float
+//   seedCount        Int
+// }
+
+type nursery {
+  nurseryId        String
+  name             String
+  type             String
+  wateringType     String
+  germinationType  String
+  area             Float
+  germinationArea  Float?
+  plantCount       Int?
+  createdBy        String?
+  updatedBy        String?
+  createdDate      DateTime?
+  updatedDate      DateTime?
+  activeLifeCycles Int?
+  properties       properties?
+}
+
+type growingArea {
+  wateringType     String
+  nutrientDosing   String?
+  area             Float
+  rowCount         Int
+  plantCountPerRow Int
+  plantSpacing     Float
+  rowSpacing       Float
+}
+
+type location {
+  address String?
+  lat     Float?
+  long    Float?
+}
+
+type polyhouse {
+  polyhouseId                     String
+  name                            String
+  structureExpectedLife           Int?
+  plasticExpectedLife             Int?
+  zones                           zone[]
+  nurseries                       nursery[]
+  createdBy                       String?
+  updatedBy                       String?
+  createdDate                     DateTime?
+  updatedDate                     DateTime?
+  polyhouseType                   String?
+  climateContol                   String?
+  polyhouseArea                   Float?
+  gutterHeight                    Int?
+  topHeight                       Int?
+  acfNumber                       Int?
+  dosingUnilateral                String?
+  externalWeatherMonitoringSystem Boolean?
+  sideVentilation                 Boolean?
+  shadeNet                        Boolean?
+  shadeNetType                    String?
+  plantCapacity                   Int?
+  polyhouseUtilisation            String?
+  surveyNumber                    String?
+  location                        location?
+  properties                      properties?
+}
+
+type dilutionRatio {
+  numerator   Int
+  denominator Int
+}
+
+type properties {
+  soilDensity     String?
+  cropCoefficient Float?
+}
+
+type nutrient {
+  type          String
+  dilutionRatio dilutionRatio
+}
+
+type reservoir {
+  reservoirId       String
+  name              String?
+  reservoirCapacity Float
+  type              String?
+  createdBy         String?
+  updatedBy         String?
+  createdDate       DateTime?
+  updatedDate       DateTime?
+}
+
+
+
+model Farm {
+  id             String      @id @default(auto()) @map("_id") @db.ObjectId
+  farmId         String      @unique
+  //customerId     String
+  organisationId String
+  name           String
+  area           Float
+  cultivableArea Float
+  location       location
+  polyhouses     polyhouse[]
+  reservoirs     reservoir[]
+  deviceIds      String[] @db.ObjectId
+  nutrient       nutrient
+  device         device?
+  state          State       @default(DRAFT)
+  isNDVIEnabled  Boolean?
+  polygonId      String?
+  farmType       String?
+  createdBy      String?
+  updatedBy      String?
+  createdDate    DateTime?
+  updatedDate    DateTime?
+  properties     properties?
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  FARM_MANAGER
+  AGRONOMIST
+  VIEWER
+  INTERNAL_SUPPORT
+  INTERNAL_IOT_SUPPORT
+}
+
+type Orgs {
+  organisationId String
+  assingedRoles  String[]
+}
+
+model User {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String    @unique
+  //role        UserRole
+  createdBy   String?
+  updatedBy   String?
+  createdDate DateTime?
+  updatedDate DateTime?
+  orgs        Orgs[]
+  userPermissions UserPermission[]
+}
+
+model Organisation {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  organisationId   String   @unique
+  organisationName String
+  chirpStackId     String?
+  partnerId        String?
+  logo             String?
+  createdBy        String
+  updatedBy        String
+  createdDate      DateTime
+  updatedDate      DateTime
+}
+
+type schedule {
+  id        Int
+  startTime Float
+  stopTime  Float
+}
+
+type command {
+  dataType ParameterDataType
+  value    Json
+}
+
+enum CommandStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  ERROR_ON_DEVICE
+  ERROR_ON_SERVER
+  EXECUTED
+}
+
+type packetDevice {
+  id String
+}
+
+type packetZone {
+  id String
+}
+
+type commandAck {
+  status    CommandStatus
+  commandId String
+}
+
+type packetEvent {
+  id         String
+  type       String
+  timestamp  Int
+  commandAck commandAck
+}
+
+type SensorId {
+  id String
+}
+
+type FarmId {
+  id String
+}
+
+type OrganisationId {
+  id String
+}
+
+type packet {
+  packetId     String
+  timestamp    Int
+  device       packetDevice
+  zone         packetZone
+  sensor       SensorId
+  farm         FarmId
+  organisation OrganisationId
+  events       packetEvent[]
+}
+
+type commandStatusLog {
+  status CommandStatus
+  packet packet?
+  date   DateTime
+}
+
+///////
+model IotCommandLog {
+  id                String             @id @default(auto()) @map("_id") @db.ObjectId
+  //customerId        String
+  organisationId    String
+  farmId            String
+  deviceId          String
+  sensorId          String
+  parameterId       String
+  zoneId            String
+  createdBy         String
+  status            CommandStatus
+  command           command?
+  schedule          schedule?
+  commandStatusLogs commandStatusLog[]
+  createdDate       DateTime
+
+  @@index([organisationId, status])
+  @@index([deviceId])
+}
+
+type File {
+  fileName   String
+  sha256     String
+  size       Int
+  uploadId   String
+  pathPrefix String
+}
+
+model Inventory {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  productId      String   @db.ObjectId
+  product        Product  @relation(fields: [productId], references: [id])
+  farmId         String
+  description    String?
+  provider       String
+  cost           Float?
+  time           Int?
+  quantity       Float
+  used           Float?   @default(0)
+  wastage        Float?   @default(0)
+  organisationId String?
+  createdBy      String
+  updatedBy      String
+  createdDate    DateTime
+  updatedDate    DateTime
+  files          File[]
+}
+
+model Product {
+  id                 String             @id @default(auto()) @map("_id") @db.ObjectId
+  subCategoryId      String             @db.ObjectId
+  productSubCategory ProductSubCategory @relation(fields: [subCategoryId], references: [id])
+  name               String
+  unit               String
+  inventories        Inventory[]
+  properties         Json?
+  isAdminApproved    Boolean?           @default(false)
+  createdBy          String
+  updatedBy          String
+  createdDate        DateTime
+  updatedDate        DateTime
+}
+
+model ProductSubCategory {
+  id                String          @id @default(auto()) @map("_id") @db.ObjectId
+  productCategoryId String          @db.ObjectId
+  productCategory   ProductCategory @relation(fields: [productCategoryId], references: [id])
+  name              String
+  description       String?
+  units             String[]
+  products          Product[]
+  createdBy         String
+  updatedBy         String
+  createdDate       DateTime
+  updatedDate       DateTime
+}
+
+model ProductCategory {
+  id            String               @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  description   String?
+  subCategories ProductSubCategory[]
+  createdBy     String
+  updatedBy     String
+  createdDate   DateTime
+  updatedDate   DateTime
+}
+
+type TasksHistory {
+  tasksHistoryId String
+  taskId         String
+  userId         String
+  comment        String
+  createdBy      String
+  updatedBy      String
+  createdDate    DateTime
+  updatedDate    DateTime
+  images         String[]
+  video          String[]
+}
+
+enum TaskStatus {
+  OPEN
+  IN_PROGRESS
+  IN_REVIEW
+  CLOSED
+  CANCELLED
+}
+
+enum TaskAreaType {
+  POLYHOUSE
+  ZONE
+  NURSERY
+}
+
+model Task {
+  id                String         @id @default(auto()) @map("_id") @db.ObjectId
+  farmId            String
+  polyhouseId       String?
+  nurseryId         String?
+  zoneId            String?
+  workFlowId        String?
+  inventoryId       String?
+  severity          Int?
+  taskName          String
+  category          String
+  organisationId    String?
+  dueDate           DateTime
+  startTime         DateTime
+  endTime           DateTime?
+  description       String?
+  itemName          String?
+  qty               Float?
+  inventoryCost     Float?
+  status            TaskStatus     @default(OPEN)
+  createdBy         String
+  createdFor        String
+  updatedBy         String
+  createdDate       DateTime
+  updatedDate       DateTime
+  taskAreaType      String?
+  taskAreaId        String?
+  isWhatsAppMsgSent Boolean?       @default(false)
+  tasksHistory      TasksHistory[]
+}
+
+model WhatsAppMessage {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  phone       String
+  messegeId   String    @unique
+  userId      String
+  taskId      String
+  createdDate DateTime?
+}
+
+model LifecycleStage {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  sequence    Int
+  updatedBy   String
+  createdBy   String
+  createdDate DateTime
+  updatedDate DateTime
+}
+
+type WorkflowStep {
+  name        String?
+  stepId      String
+  parentId    String?
+  description String?
+  sequence    Int
+  duration    Float?
+}
+
+model Workflow {
+  id             String         @id @default(auto()) @map("_id") @db.ObjectId
+  workflowId     String         @unique
+  description    String?
+  name           String
+  //customerId    String?
+  organisationId String
+  workflowSteps  WorkflowStep[]
+  isInbuilt      Boolean
+  createdBy      String
+  updatedBy      String
+  createdDate    DateTime
+  updatedDate    DateTime
+}
+
+type workflowInstanceStepLog {
+  qty           Float
+  movement      Int
+  date          DateTime  @default(now())
+  createdDate   DateTime? @default(now())
+  nurseryId     String?
+  zoneId        String?
+  stageMoveType String?
+}
+
+type workflowInstanceNursery {
+  qty       Float?
+  nurseryId String
+  name      String?
+}
+
+type workflowInstanceZone {
+  qty    Float?
+  zoneId String
+  name   String?
+}
+
+type plantPhysiology {
+  id                   String?
+  plantNumber          String
+  growthParameters     growthParameters?
+  visualParameters     visualParameters?
+  functionalParameters functionalParameters?
+}
+
+type growthParameters {
+  rootBiomass        Float?
+  rootBiomassUnit    String? @default("grams")
+  shootBiomass       Float?
+  shootBiomassUnit   String? @default("grams")
+  leafArea           Float?
+  leafAreaUnit       String? @default("sq cm")
+  plantHeight        Float?
+  plantHeightUnit    String? @default("cm")
+  leafCount          Int?
+  nodeCount          Int?
+  flowerCount        Int?
+  fruitCount         Int?
+  shootCount         Int?
+  headDiameter       Float?
+  headDiameterUnit   String? @default("cm")
+  stemDiameter       Float?
+  stemDiameterUnit   String? @default("mm")
+  plantWeight        Float?
+  plantWeightUnit    String? @default("grams")
+}
+
+type visualParameters {
+  leafColor       String?
+  wiltingSymptoms String?
+}
+
+type functionalParameters {
+  spadValue Float?
+  spadUnit  String? @default("SPAD")
+}
+
+type WorkflowInstanceStep {
+  name                     String?
+  stepId                   String
+  parentId                 String?
+  description              String?
+  sequence                 Int
+  duration                 Float
+  type                     String?
+  startDate                DateTime?
+  actualStartDate          DateTime?
+  endDate                  DateTime?
+  actualEndDate            DateTime?
+  inboundQty               Float?                    @default(0)
+  outboundQty              Float?                    @default(0)
+  qty                      Float?                    @default(0)
+  mortalityQty             Float?                    @default(0)
+  status                   String?
+  nurseries                workflowInstanceNursery[]
+  zones                    workflowInstanceZone[]
+  workflowInstanceStepLogs workflowInstanceStepLog[]
+  plantPhysiology          plantPhysiology[]
+}
+
+type UsedInventory {
+  qty   Float? @default(0)
+  price Float? @default(0)
+}
+
+type Batch {
+  batchNo      String
+  qty          Float
+  mortalityQty Float
+  outboundQty  Float
+  pricePerUnit Float?
+  createdDate  DateTime
+  harvestDate  DateTime?
+  createdBy    String
+}
+
+model WorkflowInstance {
+  id                    String                 @id @default(auto()) @map("_id") @db.ObjectId
+  name                  String
+  description           String?
+  workflowInstanceId    String                 @unique
+  inventoryId           String?
+  organisationId        String
+  farmId                String
+  polyhouseId           String
+  batchPrefix           String?
+  completedBy           String?
+  startedBy             String?
+  recentMovedStage      String?
+  createdBy             String
+  updatedBy             String
+  qty                   Float?
+  startedOn             DateTime?
+  createdDate           DateTime
+  updatedDate           DateTime
+  completedOn           DateTime?
+  workflowInstanceSteps WorkflowInstanceStep[]
+  status                WorkflowInstanceStatus @default(value: DRAFT)
+  isCompleted           Boolean                @default(false)
+  unit                  WorkflowInstanceUnit?
+  batches               Batch[]
+  usedInventories       UsedInventory[]
+}
+
+enum WorkflowInstanceStatus {
+  DRAFT
+  RUNNING
+  COMPLETED
+  TERMINATED
+}
+
+enum WorkflowInstanceUnit {
+  KG
+  PIECE
+}
+
+model Partner {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  partnerId   String   @unique
+  name        String
+  logo        String
+  createdBy   String
+  updatedBy   String
+  createdDate DateTime
+  updatedDate DateTime
+}
+
+type RuleEventPrams {
+  message String
+}
+
+type RuleEvent {
+  type   String
+  params RuleEventPrams
+}
+
+enum NotificationChannel {
+  SLACK
+  WHATSAPP
+  SMS
+  EMAIL
+}
+
+enum PeriodicityUnit {
+  MINUTES
+  HOURS
+  DAYS
+}
+
+model AlertConfig {
+  id                   String                @id @default(auto()) @map("_id") @db.ObjectId
+  channels             NotificationChannel[]
+  name                 String?
+  periodicity          Float?
+  periodicityUnit      PeriodicityUnit
+  farmId               String?
+  organisationId       String?
+  polyhouseId          String?
+  conditions           Json
+  type                 String?
+  isActive             Boolean
+  subscribers          String[]
+  createdBy            String
+  updatedBy            String
+  createdDate          DateTime
+  updatedDate          DateTime
+  lastNotificationSent DateTime?
+  latestRun            DateTime?
+}
+
+type history {
+  date         DateTime
+  currentValue String?
+}
+
+model Alert {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  organisationId  String
+  farmId          String
+  alertConfigId   String
+  alertConfigName String?
+  message         String
+  history         history[]
+  seen            Boolean   @default(false)
+  createdDate     DateTime  @default(now())
+}
+
+model Channel {
+  id             String              @id @default(auto()) @map("_id") @db.ObjectId
+  channelId      String              @unique
+  name           String
+  channelType    NotificationChannel
+  farmId         String
+  organisationId String
+  phone          String?
+  email          String?
+  description    String?
+  createdBy      String
+  updatedBy      String
+  createdDate    DateTime
+  updatedDate    DateTime
+}
+
+model NotificationLogs {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  organisationId String
+  farmId         String
+  entityId       String
+  ruleId         String
+  message        String
+  facts          Json
+  createdDate    DateTime
+}
+
+model SaleOrder {
+  id              String      @id @default(auto()) @map("_id") @db.ObjectId
+  customerId      String      @db.ObjectId
+  organisationId  String
+  gstNumber       String?
+  farmId          String
+  status          String?
+  terms           String?
+  orderDate       Int
+  shipmentDate    Int?
+  paymentReceived Boolean?
+  item            SaleItem[]
+  legal           Legal?
+  placeOfSupply   String?
+  paymentMode     PaymentMode
+  billingAddress  Address
+  shippingAddress Address
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt()
+}
+
+type SaleItem {
+  cropId    String @db.ObjectId
+  cropPrice Float
+  quantity  Float
+  unit      String
+  hsn       String?
+}
+
+enum PaymentMode {
+  Cash
+  Online
+}
+
+type BankDetail {
+  bankName String?
+  accountNo String?
+  ifscCode String?
+  branch String?
+}
+
+type Legal {
+  fssai String?
+  gst String?
+  pan String?
+  tan String?
+}
+
+model Customer {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  ownerName      String
+  addresses      Address[]
+  organisationId String
+  phoneNumber    String
+  email          String?
+  bankDetail     BankDetail?
+  legal          Legal?
+}
+
+type Address {
+  id      String?
+  state   String
+  pinCode String
+  area    String
+  city    String
+  country String
+  type    String
+}
+
+type SaleInvoiceItem {
+  qty    Int
+  price  Int
+  unit   String?
+  hsn    String?
+  cropId String @db.ObjectId
+}
+
+model SaleInvoice {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  shippingAddress Address?
+  billingAddress  Address?
+  customerAddress Address?
+  customerId      String @db.ObjectId
+  items           SaleInvoiceItem[]
+  legal           Legal?
+  tax             Float?
+  invoiceDate     Int?
+  dueDate         Int?
+  shipmentDate    Int?
+  customerEmail   String?
+  organisationId  String
+  status          String
+  farmId          String
+  customerContact String? 
+  terms           String?
+  invoiceNumber   String?
+  balanceDue      String?
+  placeOfSupply   String?
+  saleId          String    @db.ObjectId
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  bankDetail     BankDetail?
+}
+
+model Bundle {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  deviceIds       String[] @db.ObjectId
+  skus            String[]
+  customerId      String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+enum DeviceType {
+  CLIMATE_SOIL_NODE
+  CONTROLLER_DOSING_UNIT
+}
+
+enum DeviceStatus {
+  SHIPPED 
+  INSTORE 
+  ACTIVE
+  INACTIVE
+}
+
+enum NetworkDeviceStatus {
+  ONLINE
+  OFFLINE
+}
+
+type NetworkDevice {
+  devEUI          String 
+  firmwareVersion String?
+  hardwareVersion String?
+  version         String?
+  lastSeenAt      DateTime?
+  status          String?
+  joinEUI         String?
+  appKey          String?
+  OTAPin          String?
+  ble             BLE?
+  atPin          String?
+}
+
+type BLE {
+  pin          String?
+  appGoogle    String?
+  appIOS       String?
+}
+
+type Manufacture {
+  manufacturer     String
+  manufacturedDate Int
+  serialNumber     String?
+}
+
+type InstallationDetails {
+  installedDate Int?
+}
+
+type Location {
+  farmId     String?
+  zoneId     String?
+  lat        Float?
+  long       Float?
+}
+
+model Device {
+  id                        String   @id @default(auto()) @map("_id") @db.ObjectId
+  deviceName                String?
+  version                   String
+  status                    DeviceStatus
+  type                      String
+  description               String?
+  networkDevice             NetworkDevice?
+  location                  Location?
+  manufacturingDetails      Manufacture?
+  installationDetails       InstallationDetails?
+  skus                      String[]
+  organisationId            String
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+  specification             Json?
+  loRaWANSpec               Json?
+  isExternalDosingPresent   Boolean?
+  @@map("Device")
+}
+
+// ==================== AUTHORIZATION MODELS ====================
+
+// Permission Template - Reusable permission sets
+model PermissionTemplate {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  name          String   // "FarmOwnerTemplate", "FarmViewerTemplate"
+  description   String
+  resourceType  String   // "Farm", "User", "Device" - Start with "Farm"
+  permissions   Json     // Array of Permission objects
+  isSystem      Boolean  @default(false) // System vs custom templates
+  organisationId String
+  createdBy     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  @@map("permission_templates")
+}
+
+
+
+// Resource Endpoint Mapping - Track all endpoints for each resource
+model ResourceEndpointMapping {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  resourceType String   @unique // "Farm", "User", etc.
+  endpoints    Json     // Array of endpoint definitions
+  lastScanned  DateTime @default(now())
+  
+  @@map("resource_endpoints")
+}
+
+// Permission Audit - Track all permission changes
+model PermissionAudit {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String   // User who performed the action
+  targetUserId  String?  // User whose permissions were changed
+  action        String   // "ASSIGN", "REVOKE", "MODIFY", "VIEW"
+  resourceType  String
+  permissions   Json     // Permissions that were changed
+  reason        String?
+  organisationId String
+  timestamp     DateTime @default(now())
+  ipAddress     String
+  userAgent     String
+  
+  @@map("permission_audits")
+}
+
+model Permission {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String   @unique // Permission Name from CSV
+  entity      String   // REAL Database Entity from CSV
+  httpVerb    String   // HTTP Verb from CSV
+  httpUrl     String   // HTTP URL from CSV
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Role-based permissions
+  rolePermissions RolePermission[]
+  // User permissions
+  userPermissions UserPermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  permissionId String     @db.ObjectId
+  role         String     // OWNER, ADMIN, FARM_MANAGER, AGRONOMIST, VIEWER
+  effect       String     // allow, deny
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  @@unique([permissionId, role])
+  @@map("role_permissions")
+}
+
+model UserPermission {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  userId       String     @db.ObjectId
+  permissionId String     @db.ObjectId
+  effect       String     // allow, deny
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id])
+  permission Permission @relation(fields: [permissionId], references: [id])
+
+  @@unique([userId, permissionId])
+  @@map("user_permissions")
+}

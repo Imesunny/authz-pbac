@@ -1,0 +1,28 @@
+@import "../../../../../../assets/styles/mixins.scss";
+
+.pump-system {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  max-width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h5 {
+    color: $grey;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .pumpContainer {
+    position: relative;
+    width: 120px;
+    //   border: 2px solid;
+    //   max-width: 20rem; /* Equivalent to max-w-2xl */
+    margin-bottom: 1.5rem; /* Equiva
+    lent to mb-6 */
+  }
+}

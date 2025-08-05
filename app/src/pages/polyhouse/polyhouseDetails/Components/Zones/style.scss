@@ -1,0 +1,24 @@
+.zone-responsive-sidebar {
+  display: none;
+}
+
+.zone-sidebar {
+  display: block;
+}
+
+@media (max-width: 922px) {
+  .zone-responsive-sidebar {
+    display: block;
+  }
+
+  .zone-sidebar {
+    display: none;
+  }
+}
+
+.zone-background {
+  .ant-card-head {
+    background-color: #45753c !important;
+    color: white !important;
+  }
+}

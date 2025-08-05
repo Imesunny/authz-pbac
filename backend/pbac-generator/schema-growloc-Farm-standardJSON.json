@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "area",
+    "createdBy",
+    "cultivableArea",
+    "farmId",
+    "location",
+    "name",
+    "nutrient",
+    "organisationId",
+    "updatedBy",
+    "updatedDate"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "area": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/Double"
+        }
+      ]
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "createdDate": {
+      "$ref": "#/$defs/Date"
+    },
+    "cultivableArea": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/Double"
+        }
+      ]
+    },
+    "device": {
+      "type": "object",
+      "required": [
+        "description",
+        "deviceId",
+        "name"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "deviceId": {
+          "type": "string"
+        },
+        "lastPingPacketReceived": {
+          "$ref": "#/$defs/Date"
+        },
+        "name": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "deviceIds": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ObjectId"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "farmId": {
+      "type": "string"
+    },
+    "farmType": {
+      "type": "string"
+    },
+    "isNDVIEnabled": {
+      "type": "boolean"
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "address",
+        "lat",
+        "long"
+      ],
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "lat": {
+          "$ref": "#/$defs/Double"
+        },
+        "long": {
+          "$ref": "#/$defs/Double"
+        }
+      }
+    },
+    "name": {
+      "type": "string"
+    },
+    "nutrient": {
+      "type": "object",
+      "required": [
+        "dilutionRatio",
+        "type"
+      ],
+      "properties": {
+        "dilutionRatio": {
+          "type": "object",
+          "required": [
+            "denominator",
+            "numerator"
+          ],
+          "properties": {
+            "denominator": {
+              "type": [
+                "integer",
+                "integer"
+              ]
+            },
+            "numerator": {
+              "type": [
+                "integer",
+                "integer"
+              ]
+            }
+          }
+        },
+        "type": {
+          "type": "string"
+        }
+      }
+    },
+    "organisationId": {
+      "type": "string"
+    },
+    "polygonId": {
+      "type": "string"
+    },
+    "polyhouses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "createdBy",
+          "createdDate",
+          "name",
+          "polyhouseId",
+          "updatedBy",
+          "updatedDate"
+        ],
+        "properties": {
+          "acfNumber": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "climateContol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/$defs/Date"
+          },
+          "dosingUnilateral": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "externalWeatherMonitoringSystem": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "gutterHeight": {
+            "type": [
+              "integer",
+              "null",
+              "integer"
+            ]
+          },
+          "location": {
+            "type": "null"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nurseries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "area",
+                "createdBy",
+                "createdDate",
+                "germinationArea",
+                "germinationType",
+                "name",
+                "nurseryId",
+                "type",
+                "updatedBy",
+                "updatedDate",
+                "wateringType"
+              ],
+              "properties": {
+                "activeLifeCycles": {
+                  "type": "null"
+                },
+                "area": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "$ref": "#/$defs/Double"
+                    }
+                  ]
+                },
+                "createdBy": {
+                  "type": "string"
+                },
+                "createdDate": {
+                  "$ref": "#/$defs/Date"
+                },
+                "germinationArea": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "$ref": "#/$defs/Double"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "germinationType": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "nurseryId": {
+                  "type": "string"
+                },
+                "plantCount": {
+                  "type": "null"
+                },
+                "seedCount": {
+                  "type": [
+                    "integer",
+                    "integer"
+                  ]
+                },
+                "type": {
+                  "type": "string"
+                },
+                "updatedBy": {
+                  "type": "string"
+                },
+                "updatedDate": {
+                  "$ref": "#/$defs/Date"
+                },
+                "wateringSchedule": {
+                  "type": "string"
+                },
+                "wateringType": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "plantCapacity": {
+            "type": "null"
+          },
+          "plasticExpectedLife": {
+            "type": [
+              "integer",
+              "integer",
+              "null"
+            ]
+          },
+          "polyhouseArea": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Double"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "polyhouseId": {
+            "type": "string"
+          },
+          "polyhouseType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "polyhouseUtilisation": {
+            "type": "null"
+          },
+          "shadeNet": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "shadeNetType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sideVentilation": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "structureExpectedLife": {
+            "type": [
+              "integer",
+              "integer",
+              "null"
+            ]
+          },
+          "surveyNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topHeight": {
+            "type": [
+              "integer",
+              "null",
+              "integer"
+            ]
+          },
+          "updatedBy": {
+            "type": "string"
+          },
+          "updatedDate": {
+            "$ref": "#/$defs/Date"
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "area",
+                "createdBy",
+                "createdDate",
+                "growingArea",
+                "name",
+                "systemType",
+                "updatedBy",
+                "updatedDate",
+                "zoneId"
+              ],
+              "properties": {
+                "activeLifeCycles": {
+                  "type": "null"
+                },
+                "area": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "$ref": "#/$defs/Double"
+                    }
+                  ]
+                },
+                "color": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "createdBy": {
+                  "type": "string"
+                },
+                "createdDate": {
+                  "$ref": "#/$defs/Date"
+                },
+                "growingArea": {
+                  "type": "object",
+                  "required": [
+                    "area",
+                    "plantCountPerRow",
+                    "plantSpacing",
+                    "rowCount",
+                    "rowSpacing",
+                    "wateringType"
+                  ],
+                  "properties": {
+                    "area": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "$ref": "#/$defs/Double"
+                        }
+                      ]
+                    },
+                    "nutrientDosing": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "plantCountPerRow": {
+                      "type": [
+                        "integer",
+                        "integer"
+                      ]
+                    },
+                    "plantSpacing": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "$ref": "#/$defs/Double"
+                        }
+                      ]
+                    },
+                    "rowCount": {
+                      "type": [
+                        "integer",
+                        "integer"
+                      ]
+                    },
+                    "rowSpacing": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "$ref": "#/$defs/Double"
+                        }
+                      ]
+                    },
+                    "wateringSchedule": {
+                      "type": "string"
+                    },
+                    "wateringType": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "name": {
+                  "type": "string"
+                },
+                "systemType": {
+                  "type": "string"
+                },
+                "updatedBy": {
+                  "type": "string"
+                },
+                "updatedDate": {
+                  "$ref": "#/$defs/Date"
+                },
+                "zoneId": {
+                  "type": "string"
+                },
+                "zoneUtilisation": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reservoirs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reservoirCapacity",
+          "reservoirId"
+        ],
+        "properties": {
+          "createdBy": {
+            "type": "string"
+          },
+          "createdDate": {
+            "$ref": "#/$defs/Date"
+          },
+          "name": {
+            "type": "string"
+          },
+          "nutrientWaterReservoirCapacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/$defs/Double"
+              }
+            ]
+          },
+          "phReservoirCapacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/$defs/Double"
+              }
+            ]
+          },
+          "reservoirCapacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/$defs/Double"
+              }
+            ]
+          },
+          "reservoirId": {
+            "type": "string"
+          },
+          "stockNutrientSolutionCapacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/$defs/Double"
+              }
+            ]
+          },
+          "type": {
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          },
+          "updatedDate": {
+            "$ref": "#/$defs/Date"
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "string"
+    },
+    "updatedBy": {
+      "type": "string"
+    },
+    "updatedDate": {
+      "$ref": "#/$defs/Date"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Double": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$numberDouble": {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

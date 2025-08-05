@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+  <defs>
+    <linearGradient id="deviceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#90A4AE" />
+      <stop offset="100%" stop-color="#78909C" />
+    </linearGradient>
+    <linearGradient id="screenGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F" />
+      <stop offset="100%" stop-color="#263238" />
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    @keyframes waveMove {
+      0% { transform: translateX(-5px); }
+      100% { transform: translateX(5px); }
+    }
+    .device {
+      fill: url(#deviceGradient);
+      stroke: #78909C;
+      stroke-width: 2;
+      animation: pulse 6s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .screen {
+      fill: url(#screenGradient);
+    }
+    .button {
+      fill: #CFD8DC;
+      stroke: #B0BEC5;
+      stroke-width: 0.5;
+    }
+    .led {
+      fill: #4CAF50;
+      animation: blink 2s ease-in-out infinite;
+    }
+    .wave-line {
+      fill: none;
+      stroke: #4FC3F7;
+      stroke-width: 1.5;
+      stroke-dasharray: 3, 2;
+      animation: waveMove 3s linear infinite alternate;
+    }
+    .grid-line {
+      stroke: #78909C;
+      stroke-width: 0.5;
+      stroke-dasharray: 1, 2;
+    }
+  </style>
+  
+  <!-- Device body -->
+  <rect class="device" x="20" y="20" width="60" height="60" rx="5" ry="5" />
+  
+  <!-- Screen -->
+  <rect class="screen" x="25" y="25" width="50" height="35" rx="2" ry="2" />
+  
+  <!-- Grid lines on screen -->
+  <line class="grid-line" x1="25" y1="35" x2="75" y2="35" />
+  <line class="grid-line" x1="25" y1="45" x2="75" y2="45" />
+  <line class="grid-line" x1="25" y1="55" x2="75" y2="55" />
+  <line class="grid-line" x1="35" y1="25" x2="35" y2="60" />
+  <line class="grid-line" x1="45" y1="25" x2="45" y2="60" />
+  <line class="grid-line" x1="55" y1="25" x2="55" y2="60" />
+  <line class="grid-line" x1="65" y1="25" x2="65" y2="60" />
+  
+  <!-- Wave graph on screen -->
+  <path class="wave-line" d="M25,45 Q30,35 35,45 Q40,55 45,45 Q50,35 55,45 Q60,55 65,45 Q70,35 75,45" />
+  <path class="wave-line" d="M25,50 Q30,40 35,50 Q40,60 45,50 Q50,40 55,50 Q60,60 65,50 Q70,40 75,50" style="animation-delay: 0.5s; stroke: #29B6F6;" />
+  
+  <!-- Control buttons -->
+  <rect class="button" x="30" y="70" width="10" height="5" rx="1" ry="1" />
+  <rect class="button" x="45" y="70" width="10" height="5" rx="1" ry="1" />
+  <rect class="button" x="60" y="70" width="10" height="5" rx="1" ry="1" />
+  
+  <!-- Single green status LED -->
+  <circle class="led" cx="75" cy="25" r="2" />
+</svg>

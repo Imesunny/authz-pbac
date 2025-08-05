@@ -1,0 +1,28 @@
+@import "../../assets/styles/mixins.scss";
+
+.shadow-box {
+    border-radius: 10px !important;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px !important;
+}
+
+.error-border {
+    border: 1px red solid;
+}
+
+.modal {
+    width: 750px !important;
+  }
+
+  .componentLabel {
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50px;
+    display: inline-block;
+    font-size: 12px;
+  }
+  .onLabel {
+    background-color: green !important;
+  }
+  .offLabel {
+    background-color: $red !important;
+  }

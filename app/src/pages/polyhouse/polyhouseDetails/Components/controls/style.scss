@@ -1,0 +1,36 @@
+.controls-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.power-btn {
+  background: #e5e7eb;
+  color: #333;
+
+  &:hover {
+    background: #d1d5db !important;
+  }
+}
+
+.setFormMarginZero {
+  .ant-form-item {
+    margin: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+.gpioIcon {
+  height: 30px;
+  width: 30px;
+
+  color: var(--primary-dark);
+}
+
+.gpioComponentIcon {
+  height: 70px;
+  width: 70px;
+
+  color: var(--primary-dark);
+}

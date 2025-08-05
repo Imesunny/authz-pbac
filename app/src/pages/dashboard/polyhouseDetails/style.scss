@@ -1,0 +1,69 @@
+@import "../../../assets/styles/mixins.scss";
+
+.borderRightNone > div {
+  border-right: none !important;
+}
+
+.borderRight > div {
+  border-right: 1px solid #f0f0f0 !important ;
+}
+
+.sensorCard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.paddingRight {
+  padding-right: 15px;
+}
+
+.sensorValueCard {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+
+.sensorValue {
+  font-size: 25px;
+}
+
+.sensorUnit {
+  padding-bottom: 5px;
+}
+
+.sensorLabel {
+  margin-top: 5px;
+  background-color: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 600 !important;
+  padding: 5px 10px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.tag_container {
+  background-color: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+@media (max-width: 480px) {
+  .sensorValue {
+    font-size: 20px;
+  }
+  .sensorCard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 350px) {
+  .sensorCard {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+  }
+}

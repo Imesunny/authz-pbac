@@ -1,0 +1,128 @@
+{
+  "": {
+    "entityTypes": {
+      "Application": {
+        "shape": {
+          "type": "Record",
+          "attributes": {}
+        }
+      },
+      "Organisation": {
+        "memberOfTypes": ["Application"],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "organisationId": {
+              "type": "String"
+            },
+            "organisationName": {
+              "type": "String"
+            }
+          }
+        }
+      },
+      "User": {
+        "memberOfTypes": ["Application", "Organisation"],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "userId": {
+              "type": "String"
+            },
+            "organisationId": {
+              "type": "String"
+            },
+            "isOwner": {
+              "type": "Boolean"
+            },
+            "isAdmin": {
+              "type": "Boolean"
+            },
+            "explicitPermissions": {
+              "type": "Set",
+              "element": {
+                "type": "String"
+              }
+            }
+          }
+        }
+      },
+      "Farm": {
+        "memberOfTypes": ["Application", "Organisation"],
+        "shape": {
+          "type": "Record",
+          "attributes": {
+            "farmId": {
+              "type": "String"
+            },
+            "organisationId": {
+              "type": "String"
+            },
+            "name": {
+              "type": "String"
+            },
+            "area": {
+              "type": "Long"
+            },
+            "cultivableArea": {
+              "type": "Long"
+            },
+            "state": {
+              "type": "String"
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "GET:/v2/health": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "POST:/v2/farms": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "GET:/v2/farms": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "GET:/v2/farms/{farmId}/weather": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "GET:/v2/farms/{farmId}": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "PUT:/v2/farms/{farmId}": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "DELETE:/v2/farms/{farmId}": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      },
+      "POST:/v2/farms/{farmId}/device/{deviceId}/qr-code": {
+        "appliesTo": {
+          "principalTypes": ["User"],
+          "resourceTypes": ["Farm"]
+        }
+      }
+    }
+  }
+} 

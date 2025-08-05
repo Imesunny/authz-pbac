@@ -1,0 +1,36 @@
+import {
+  CO2,
+  EC,
+  Nitrogen,
+  Light,
+  PH,
+  Phosphorous,
+  Potassium,
+  SoilTemperature,
+  SoilMoisture,
+  WaterTemp,
+  WeatherTemp,
+  WeatherHumidity,
+  DefaultSensor,
+  VPD,
+  ET,
+} from "@/assets/images/sensor/sensorSvg";
+
+export const SvgImages = {
+  EC,
+  PH,
+  WATER_TEMPERATURE: WaterTemp,
+  NITROGEN: Nitrogen,
+  PHOSPHOROUS: Phosphorous,
+  POTASSIUM: Potassium,
+  SOIL_MOISTURE: SoilMoisture,
+  SOIL_TEMPERATURE: SoilTemperature,
+  WEATHER_TEMPERATURE: WeatherTemp,
+  WEATHER_HUMIDITY: WeatherHumidity,
+  CO2,
+  LIGHT: Light,
+  DEFAULT: DefaultSensor,
+  VPD: VPD,
+  // Evapotranspiration
+  EVAPOTRANSPIRATION: ET,
+};

@@ -1,0 +1,104 @@
+@import "../../../assets/styles/mixins.scss";
+
+.device-connection-card {
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+
+  .image {
+    border-radius: 4px;
+    overflow: hidden;
+    width: 220px;
+    min-width: 220px;
+    height: 220px;
+
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .connection-details {
+    width: 100%;
+    margin-top: 10px;
+
+    .sensor-name {
+      font-weight: 600;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: none;
+    }
+  }
+
+  .not-found-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    height: 100%;
+
+    .not-found-text {
+      font-size: 14px;
+      text-align: center;
+      color: $gray-5;
+    }
+
+    .retry-btn {
+      padding: 15px !important;
+      width: auto !important;
+      height: 0 !important;
+      background-color: rgba($orange, 0.1);
+      color: $orange;
+      margin-top: 5px;
+
+      &:disabled {
+        background-color: rgba($orange, 1) !important;
+      }
+    }
+  }
+
+  .connection-status {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 4px;
+
+    &.success {
+      background-color: rgba($success, 0.1);
+      color: $success;
+    }
+    &.error {
+      background-color: rgba($red, 0.1);
+      color: $red;
+    }
+  }
+
+  .divider {
+    margin: 15px 0 !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .device-connection-card {
+    flex-direction: column;
+
+    .image {
+      width: 100% !important;
+      // min-width: 160px;
+      height: 220px;
+
+      img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+}

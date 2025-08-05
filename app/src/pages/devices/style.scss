@@ -1,0 +1,207 @@
+@import "../../assets/styles/mixins.scss";
+
+.activeTag {
+  padding: 2px 10px;
+  color: white;
+  border-radius: 20px;
+}
+
+.device-name:first-letter {
+  text-transform: uppercase;
+}
+
+.shadow-box {
+  border-radius: 10px !important;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px !important;
+}
+
+.tableFullHeightContainer {
+  flex: 1;
+  display: flex;
+}
+
+.cardHighlight {
+  background-color: rgba(var(--primary-rgb), 0.1);
+  border: 1px solid var(--primary);
+}
+.margin-zero {
+  &.ant-form-item {
+    margin-bottom: 0px !important;
+  }
+}
+
+.device-config-text {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dosing-menu-grid-container {
+  margin-top: 15px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.dosing-menu-grid-container {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.irrigation-card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.run-time-input-container {
+  display: flex;
+  gap: 10px;
+}
+
+.irrigation-field-info-container {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+
+  .irrigation-field-info {
+    font-size: 10px;
+    margin-top: -1px;
+  }
+}
+
+/* New styles for device grouping */
+.device-groups-container {
+  margin: 20px 0;
+
+  .device-group-collapse {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+
+    .ant-collapse-item {
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #f0f0f0;
+      overflow: hidden;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .ant-collapse-header {
+        padding: 16px 20px;
+        background-color: #fafafa;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: #f5f5f5;
+        }
+      }
+
+      .ant-collapse-content {
+        border-top: 1px solid #f0f0f0;
+      }
+    }
+  }
+
+  .device-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .device-group-title {
+    font-size: 16px;
+    font-weight: 600;
+    // text-transform: capitalize;
+    color: #333;
+    // display: block;
+
+    &:first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  .device-count-tag {
+    background-color: var(--primary);
+    color: white;
+    border-radius: 12px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .device-card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+        rgba(0, 0, 0, 0.05) 0px 4px 6px -2px !important;
+    }
+
+    .ant-card-head {
+      background-color: #fafafa;
+      border-bottom: 1px solid #f0f0f0;
+
+      .ant-card-head-title {
+        font-weight: 600;
+        font-size: 15px;
+        padding: 12px 0;
+      }
+    }
+  }
+
+  // Updated card header styles
+  .device-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .device-group-collapse {
+    .ant-collapse-item:last-child {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+
+      .ant-collapse-header {
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+      }
+    }
+
+    .ant-collapse-item:first-child {
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+
+      .ant-collapse-header {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
+    }
+  }
+
+  .device-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .device-card-image {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+}
+
+/* Add these styles to fix the border radius of first and last collapse items */

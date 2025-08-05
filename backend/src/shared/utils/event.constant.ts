@@ -1,0 +1,24 @@
+export const SQS_NETWORK_DEVICE_EVT = 'SQS_NETWORK_DEVICE_EVT';
+export const IOT_NETWORK_DEVICE_RECEIVED =
+  'sqs.network.device.message.received';
+export const PING_PACKET_RECEIVED = 'ping.packet.received';
+export const SENSOR_EVENT_RECEIVED = 'sensor.event.received';
+export const DOWNLINK_ACK_RECIEVED = 'downlink.ack.recieved';
+export const DOWNLINK_ACK_UPLINK_RECIEVED = 'downlink.ack.uplink.recieved';
+export const SENSOR_DATA_UPDATED = 'sensor.event.data.updated';
+export const DOWNLINK_QUEUE_ITEM = 'downlink.queue.item';
+export const COMMIT_CONFIGURATION = 'commit.configuration';
+export const DOWNLINK_COMMAND_STATE_UPDATED = 'downlink.command.state.updated';
+export const DEVICE_STATUS_DOWN = 'device.status.down';
+export const COMMAND_ACK_RECEIVED = 'command.ack.received';
+export const DEVICE_STATUS_UP = 'device.status.up';
+export const JSON_RULE_EVENT = 'json.rule.event';
+export const SEND_DEVICE_UP_NOTIFICATION = 'send.device.up.notification';
+export const SEND_ALERT_NOTIFICATION = 'send.alert.notification';
+export const ALERT_TRIGGERED = 'alert.triggered';
+export const DEVICE_STATUS_CHANGED = 'device.status.changed';
+export const DOSE_UPLINK_OPERATION = 'DOSE_UPLINK_OPERATIONS';
+export const DOSE_DOWNLINK_OPERATION = 'DOSE_UPLINK_OPERATIONS';
+export const NODE_UPLINK_OPERATION = 'DOSE_DOWNLINK_OPERATIONS';
+export const NODE_DOWNLINK_OPERATION = 'NODE_DOWNLINK_OPERATION';
+export const DEVICE_WORKFLOW_STATUS = 'DEVICE_WORKFLOW_STATUS';

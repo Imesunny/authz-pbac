@@ -1,0 +1,53 @@
+@import "../../assets/styles/mixins.scss";
+.alert .ant-input-number-group-wrapper{
+    border: none !important;
+    height: 42px !important;
+}
+
+.ant-input-number-group-addon{
+    background-color: #fff !important;
+}
+.update-periodicity .ant-select-selector{
+    min-height: 33px !important;
+    border : none !important;
+}
+
+.update-periodicity .ant-input-number-group-addon{
+    width: 50px !important;
+    height: 33px !important;
+}
+.update-periodicity .ant-input-number-input-wrap{
+    height: 33px !important;
+}
+.update-periodicity .ant-input-number-input{
+    height: 33px !important;
+}
+.periodicity-label:hover{
+    background-color: $gray-1;
+}
+
+
+
+.alert-conditions  .ant-input-number-group-addon{
+    height: 42px !important;
+}
+.alert-conditions  .ant-input-number-input-wrap{
+    height: 42px !important;
+}
+.alert-conditions  .ant-input-number-input{
+    height: 42px !important;
+}
+
+.alert-conditions .ant-input-number-group-wrapper{
+    border: none !important;
+
+}
+
+.notifications .ant-card-body{
+    padding: 0px !important
+}
+
+// .notifications .ant-popover .ant-popover-inner{
+//     padding: 0px !important;
+// }
+

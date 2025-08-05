@@ -1,0 +1,119 @@
+@import "../../../assets/styles/mixins.scss";
+
+.router-onboarding-images {
+  height: 400px;
+  width: 400px;
+}
+
+.stepper-image {
+  height: 200px;
+  width: 200px;
+}
+
+.ant-steps-item-icon {
+  min-width: 32px;
+}
+
+.router-onboarding {
+  display: flex;
+  gap: 10px;
+  padding: 0px 10px 10px 10px;
+}
+
+.router-sidebar {
+  flex-grow: 1;
+}
+
+.router-right-side {
+  flex-grow: 2;
+  margin-right: 20px;
+}
+
+.router-image-header {
+  display: none;
+}
+
+.router-onboarding-steps {
+  margin-top: 10px;
+}
+
+.router-steps-buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.retry-btn {
+  padding: 15px !important;
+  width: auto !important;
+  height: 0 !important;
+  background-color: rgba($orange, 0.1);
+  color: $orange;
+  margin-top: 5px;
+
+  &:disabled {
+    background-color: rgba($orange, 1) !important;
+  }
+  &:hover {
+    background-color: rgba($orange, 0.15) !important;
+    color: $orange !important;
+  }
+}
+
+@media (max-width: 1050px) {
+  .router-onboarding-images {
+    height: 300px;
+    width: 300px;
+  }
+}
+
+@media (max-width: 800px) {
+  .router-sidebar {
+    display: none;
+  }
+
+  .router-image-header {
+    display: flex;
+  }
+
+  .router-onboarding-steps {
+    padding: 10px;
+  }
+
+  .stepper-image {
+    height: 150px;
+    width: 150px;
+  }
+}
+
+@media (max-width: 680px) {
+  .router-onboarding {
+    display: flex;
+    gap: 10px;
+    padding: 0px 10px 10px 10px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .router-sidebar {
+    display: flex;
+  }
+
+  .router-image-header {
+    display: none;
+  }
+
+  .router-onboarding-steps {
+    padding: 10px;
+  }
+
+  .stepper-image {
+    height: 150px;
+    width: 150px;
+  }
+
+  .router-steps-buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+}

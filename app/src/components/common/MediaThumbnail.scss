@@ -1,0 +1,298 @@
+.media-thumbnail {
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  margin: 0.5rem;
+  
+  .thumbnail-container {
+    cursor: pointer;
+    transform: scale(1);
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  .thumbnail-content {
+    margin-top: 0.75rem;
+    padding: 0 0.25rem;
+    
+    .file-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #111827;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .file-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.25rem;
+      
+      .file-type {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+      
+      .file-size {
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+    }
+  }
+
+  .loading-thumbnail {
+    width: 100%;
+    height: 10rem;
+    background-color: #f3f4f6;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e7eb;
+    
+    .spinner {
+      width: 2rem;
+      height: 2rem;
+      color: #9ca3af;
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  .image-thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    
+    img {
+      width: 100%;
+      height: 10rem;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+    
+    .hover-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0);
+      transition: background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      .maximize-icon {
+        width: 2rem;
+        height: 2rem;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      
+      .play-icon {
+        width: 3rem;
+        height: 3rem;
+        color: white;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+      }
+      
+      .eye-icon {
+        width: 2rem;
+        height: 2rem;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+    }
+    
+    &:hover {
+      img {
+        transform: scale(1.05);
+      }
+      
+      .hover-overlay {
+        background-color: rgba(0, 0, 0, 0.3);
+        
+        .maximize-icon {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .video-thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    
+    video {
+      width: 100%;
+      height: 10rem;
+      object-fit: cover;
+    }
+    
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      .play-icon {
+        width: 3rem;
+        height: 3rem;
+        color: white;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+      }
+    }
+    
+    .hover-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0);
+      transition: background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      .eye-icon {
+        width: 2rem;
+        height: 2rem;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+    }
+    
+    &:hover {
+      .hover-overlay {
+        background-color: rgba(0, 0, 0, 0.6);
+        
+        .eye-icon {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .file-thumbnail {
+    width: 100%;
+    height: 10rem;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    transition: all 0.2s ease;
+    
+    .icon-container {
+      padding: 1rem;
+      border-radius: 50%;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+    
+    .file-type-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    .file-size {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+    
+    &.image-file {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #bbf7d0;
+      
+      .icon-container {
+        background-color: #16a34a;
+        color: white;
+      }
+      
+      &:hover {
+        background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      }
+    }
+    
+    &.video-file {
+      background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+      border-color: #d8b4fe;
+      
+      .icon-container {
+        background-color: #9333ea;
+        color: white;
+      }
+      
+      &:hover {
+        background: linear-gradient(135deg, #f3e8ff 0%, #d8b4fe 100%);
+      }
+    }
+    
+    &.pdf-file {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-color: #fecaca;
+      
+      .icon-container {
+        background-color: #dc2626;
+        color: white;
+      }
+      
+      &:hover {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      }
+    }
+    
+    &.document-file {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #bfdbfe;
+      
+      .icon-container {
+        background-color: #2563eb;
+        color: white;
+      }
+      
+      &:hover {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      }
+    }
+    
+    &.generic-file {
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      border-color: #d1d5db;
+      
+      .icon-container {
+        background-color: #4b5563;
+        color: white;
+      }
+      
+      &:hover {
+        background: linear-gradient(135deg, #f3f4f6 0%, #d1d5db 100%);
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+} 

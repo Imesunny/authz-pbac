@@ -1,0 +1,981 @@
+[{
+  "_id": {
+    "$oid": "66882bf7c9e5711d505b0348"
+  },
+  "farmId": "fmd037a992",
+  "organisationId": "or63bcc3a4",
+  "name": "Igatpuri",
+  "area": 9877,
+  "cultivableArea": 9899,
+  "state": "DRAFT",
+  "createdBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+  "updatedBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+  "createdDate": {
+    "$date": "2024-07-05T17:23:03.500Z"
+  },
+  "updatedDate": {
+    "$date": "2024-07-05T17:23:03.500Z"
+  },
+  "location": {
+    "address": "Pune",
+    "lat": 1.24,
+    "long": 1.24
+  },
+  "reservoirs": [
+    {
+      "name": "reservoris 1",
+      "reservoirCapacity": 9879,
+      "phReservoirCapacity": 987,
+      "nutrientWaterReservoirCapacity": 897,
+      "stockNutrientSolutionCapacity": 87,
+      "reservoirId": "re18578554",
+      "createdBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+      "createdDate": {
+        "$date": "2024-07-05T17:23:03.500Z"
+      },
+      "updatedBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+      "updatedDate": {
+        "$date": "2024-07-05T17:23:03.500Z"
+      }
+    }
+  ],
+  "nutrient": {
+    "type": "2 part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "2"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  },
+  "polyhouses": [
+    {
+      "name": "polyhouse",
+      "structureExpectedLife": {
+        "$numberLong": "9879"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "8699"
+      },
+      "zones": [
+        {
+          "name": "zone1",
+          "systemType": "NFT system",
+          "area": 769,
+          "growingArea": {
+            "area": 9696,
+            "rowCount": {
+              "$numberLong": "869"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "8696"
+            },
+            "plantSpacing": 96,
+            "rowSpacing": 896,
+            "wateringType": "Automatic",
+            "wateringSchedule": "9 to 8"
+          },
+          "zoneId": "znd3df4bb5",
+          "createdBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+          "createdDate": {
+            "$date": "2024-07-05T17:29:39.166Z"
+          },
+          "updatedBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+          "updatedDate": {
+            "$date": "2024-07-05T17:29:39.166Z"
+          }
+        }
+      ],
+      "nurseries": [
+        {
+          "name": "nursery",
+          "type": "Open (no humidity control)",
+          "area": 7657,
+          "germinationType": "Tray with coco peat",
+          "germinationArea": 9887,
+          "seedCount": {
+            "$numberLong": "9879"
+          },
+          "wateringType": "Automatic",
+          "wateringSchedule": "8 to 9",
+          "nurseryId": "nud1aeae09",
+          "createdBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+          "createdDate": {
+            "$date": "2024-07-05T17:29:39.167Z"
+          },
+          "updatedBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+          "updatedDate": {
+            "$date": "2024-07-05T17:29:39.167Z"
+          }
+        }
+      ],
+      "polyhouseId": "plb22e772c",
+      "createdBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+      "createdDate": {
+        "$date": "2024-07-05T17:29:39.166Z"
+      },
+      "updatedBy": "21f3bd3a-9011-70fd-8aba-8ed6189af0fe",
+      "updatedDate": {
+        "$date": "2024-07-05T17:29:39.166Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "67b84c84e04a6c6eacb83a70"
+  },
+  "farmId": "fmbc7af3bd",
+  "organisationId": "or02de7ab8",
+  "name": "New Device farm",
+  "area": 120,
+  "cultivableArea": 234,
+  "state": "DRAFT",
+  "createdBy": "c1533dea-b011-70c0-e15f-ad8a6af8e0a4",
+  "updatedBy": "c1533dea-b011-70c0-e15f-ad8a6af8e0a4",
+  "createdDate": {
+    "$date": "2025-02-21T09:51:00.795Z"
+  },
+  "updatedDate": {
+    "$date": "2025-02-21T09:51:00.795Z"
+  },
+  "location": {
+    "address": "Pune, Maharashtra, India",
+    "lat": 18.5204303,
+    "long": 73.8567437
+  },
+  "nutrient": {
+    "type": "2 part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "3"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  },
+  "device": {
+    "deviceId": "dveaf46fa7",
+    "name": "System generated device",
+    "description": "System generated default device for manual entry",
+    "state": "DRAFT"
+  },
+  "deviceIds": [
+    {
+      "$oid": "67b5d4d6aea0720e110be66c"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6605321508931e2460680aff"
+  },
+  "farmId": "fmc4687a7d",
+  "organisationId": "or6ffec6db",
+  "name": "Farm3",
+  "area": 1200,
+  "cultivableArea": 1200,
+  "state": "DRAFT",
+  "createdBy": "b143cdda-90d1-70be-af2c-82891a09da5c",
+  "updatedBy": "b143cdda-90d1-70be-af2c-82891a09da5c",
+  "createdDate": {
+    "$date": "2024-03-28T09:02:13.659Z"
+  },
+  "updatedDate": {
+    "$date": "2024-03-28T09:02:13.659Z"
+  },
+  "location": {
+    "address": "Pune",
+    "lat": 1.24,
+    "long": 1.24
+  },
+  "nutrient": {
+    "type": "2 Part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "2"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  }
+},
+{
+  "_id": {
+    "$oid": "661e7f1d1b5f0d2ee0ef5b88"
+  },
+  "farmId": "fmf71929b4",
+  "organisationId": "or6466198a",
+  "name": "farm11223",
+  "area": 500,
+  "cultivableArea": 500,
+  "state": "DRAFT",
+  "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+  "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+  "createdDate": {
+    "$date": "2024-04-16T13:37:33.961Z"
+  },
+  "updatedDate": {
+    "$date": "2024-04-16T13:37:33.961Z"
+  },
+  "location": {
+    "address": "Pune",
+    "lat": 1.24,
+    "long": 1.24
+  },
+  "nutrient": {
+    "type": "2 Part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "2"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  },
+  "polyhouses": [
+    {
+      "polyhouseId": "plcf9f4dc9",
+      "name": "polyhouse1",
+      "structureExpectedLife": {
+        "$numberLong": "220"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "2"
+      },
+      "zones": [],
+      "nurseries": [],
+      "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "createdDate": {
+        "$date": "2024-04-16T13:37:43.895Z"
+      },
+      "updatedDate": {
+        "$date": "2024-04-23T15:50:41.061Z"
+      }
+    },
+    {
+      "polyhouseId": "pl5643b0ac",
+      "name": "polyhouse3",
+      "structureExpectedLife": {
+        "$numberLong": "67"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "89"
+      },
+      "zones": [
+        {
+          "name": "Zone1",
+          "zoneId": "znfdc4b719",
+          "systemType": "Trough system ",
+          "area": 67,
+          "growingArea": {
+            "wateringType": "Automated",
+            "wateringSchedule": "89",
+            "area": 98,
+            "rowCount": {
+              "$numberLong": "55"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "98"
+            },
+            "plantSpacing": 77,
+            "rowSpacing": 77
+          },
+          "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "createdDate": {
+            "$date": "2024-04-24T08:38:16.080Z"
+          },
+          "updatedDate": {
+            "$date": "2024-04-24T08:38:16.080Z"
+          }
+        }
+      ],
+      "nurseries": [],
+      "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "createdDate": {
+        "$date": "2024-04-24T08:38:16.080Z"
+      },
+      "updatedDate": {
+        "$date": "2024-04-24T08:38:16.080Z"
+      }
+    },
+    {
+      "polyhouseId": "plb40d8038",
+      "name": "polyhose last",
+      "structureExpectedLife": {
+        "$numberLong": "43"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "43"
+      },
+      "zones": [
+        {
+          "name": "Zone3",
+          "zoneId": "zn06066e49",
+          "systemType": "Trough system ",
+          "area": 54,
+          "growingArea": {
+            "wateringType": "Automated",
+            "wateringSchedule": "32",
+            "area": 34,
+            "rowCount": {
+              "$numberLong": "23"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "34"
+            },
+            "plantSpacing": 54,
+            "rowSpacing": 53
+          },
+          "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "createdDate": {
+            "$date": "2024-04-24T08:43:51.880Z"
+          },
+          "updatedDate": {
+            "$date": "2024-04-24T08:43:51.880Z"
+          }
+        }
+      ],
+      "nurseries": [],
+      "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "createdDate": {
+        "$date": "2024-04-24T08:43:51.880Z"
+      },
+      "updatedDate": {
+        "$date": "2024-04-24T08:43:51.880Z"
+      }
+    },
+    {
+      "structureExpectedLife": {
+        "$numberLong": "569"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "879"
+      },
+      "name": "polyhouse testing",
+      "zones": [
+        {
+          "name": "Zone testing final",
+          "systemType": "Trough system ",
+          "area": 76,
+          "growingArea": {
+            "area": 9999,
+            "rowCount": {
+              "$numberLong": "67"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "89"
+            },
+            "plantSpacing": 87,
+            "rowSpacing": 98,
+            "wateringType": "Automated",
+            "wateringSchedule": "7900"
+          },
+          "zoneId": "zna8cb6771",
+          "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "createdDate": {
+            "$date": "2024-04-24T14:17:41.859Z"
+          },
+          "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "updatedDate": {
+            "$date": "2024-04-24T14:22:19.159Z"
+          }
+        }
+      ],
+      "nurseries": [
+        {
+          "name": "Nursery final testing12",
+          "type": "Open(No humidity control)",
+          "area": 65,
+          "germinationType": "Oasis cubes",
+          "seedCount": {
+            "$numberLong": "456"
+          },
+          "germinationArea": 43,
+          "wateringType": "Manual",
+          "wateringSchedule": "544",
+          "nurseryId": "nu64dba760",
+          "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "createdDate": {
+            "$date": "2024-04-24T14:17:41.859Z"
+          },
+          "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+          "updatedDate": {
+            "$date": "2024-04-24T14:21:01.764Z"
+          }
+        }
+      ],
+      "polyhouseId": "pl1bf3d1a5",
+      "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "createdDate": {
+        "$date": "2024-04-24T14:17:41.858Z"
+      },
+      "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "updatedDate": {
+        "$date": "2024-04-24T14:18:08.130Z"
+      }
+    }
+  ],
+  "device": {
+    "name": "Device1",
+    "description": "This is first  device",
+    "deviceId": "dv39f09677",
+    "state": "DRAFT",
+    "status": "down",
+    "lastPingPacketReceived": {
+      "$date": "2024-05-27T15:59:18.075Z"
+    }
+  },
+  "reservoirs": [
+    {
+      "name": "Reserviors1",
+      "nutrientWaterReservoirCapacity": 45,
+      "phReservoirCapacity": 5,
+      "reservoirCapacity": 5,
+      "stockNutrientSolutionCapacity": 34,
+      "reservoirId": "re0436aa55",
+      "createdBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "createdDate": {
+        "$date": "2024-04-23T13:05:49.611Z"
+      },
+      "updatedBy": "5193bdca-5081-70d4-427e-432a8d41dd39",
+      "updatedDate": {
+        "$date": "2024-04-23T13:05:49.611Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "66f154b5b36d106ad8e697b5"
+  },
+  "farmId": "fmda531101",
+  "organisationId": "or02de7ab8",
+  "name": "Test pune farm",
+  "area": 233,
+  "cultivableArea": 342,
+  "state": "DRAFT",
+  "createdBy": "c1533dea-b011-70c0-e15f-ad8a6af8e0a4",
+  "updatedBy": "c1533dea-b011-70c0-e15f-ad8a6af8e0a4",
+  "createdDate": {
+    "$date": "2024-09-23T11:44:53.389Z"
+  },
+  "updatedDate": {
+    "$date": "2024-09-23T11:44:53.389Z"
+  },
+  "location": {
+    "address": "New Airport Rd, Pune International Airport Area, Lohegaon, Pune, Maharashtra 411032, India",
+    "lat": 18.579343,
+    "long": 73.9089168
+  },
+  "reservoirs": [
+    {
+      "name": "Testing Reserviors",
+      "reservoirCapacity": 0.2,
+      "phReservoirCapacity": 0.5,
+      "nutrientWaterReservoirCapacity": 1,
+      "stockNutrientSolutionCapacity": 2,
+      "reservoirId": "re3c8f2e51",
+      "createdBy": "c1533dea-b011-70c0-e15f-ad8a6af8e0a4",
+      "createdDate": {
+        "$date": "2024-09-23T11:44:53.389Z"
+      },
+      "updatedBy": "c1533dea-b011-70c0-e15f-ad8a6af8e0a4",
+      "updatedDate": {
+        "$date": "2024-09-23T11:44:53.389Z"
+      }
+    }
+  ],
+  "nutrient": {
+    "type": "3 part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "5"
+      },
+      "denominator": {
+        "$numberLong": "2"
+      }
+    }
+  },
+  "polyhouses": [
+    {
+      "name": "test",
+      "structureExpectedLife": {
+        "$numberLong": "34"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "34"
+      },
+      "polyhouseId": "plb6d57138",
+      "createdBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+      "createdDate": {
+        "$date": "2024-11-11T04:32:27.382Z"
+      },
+      "updatedBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+      "updatedDate": {
+        "$date": "2024-11-11T04:32:27.382Z"
+      }
+    }
+  ],
+  "deviceIds": [
+    {
+      "$oid": "67b6fd024f3b0e4aaade4a2a"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "65e0a41ff208d8f20d755a2a"
+  },
+  "farmId": "fm22b3c3f4",
+  "organisationId": "ore84b7762",
+  "name": "farm12",
+  "area": 999,
+  "cultivableArea": 67,
+  "state": "DRAFT",
+  "createdBy": "81e36dba-d051-7060-1e41-3e85cab783ad",
+  "updatedBy": "81e36dba-d051-7060-1e41-3e85cab783ad",
+  "createdDate": {
+    "$date": "2024-02-29T15:34:55.263Z"
+  },
+  "updatedDate": {
+    "$date": "2024-03-20T14:30:43.188Z"
+  },
+  "location": {
+    "address": "Pune",
+    "lat": 1.24,
+    "long": 1.24
+  },
+  "nutrient": {
+    "type": "3 Part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "8"
+      },
+      "denominator": {
+        "$numberLong": "9"
+      }
+    }
+  }
+},
+{
+  "_id": {
+    "$oid": "66153954288068e0d2511182"
+  },
+  "farmId": "fmdb11f6a5",
+  "organisationId": "orcf924daa",
+  "name": "Farm",
+  "area": 500,
+  "cultivableArea": 500,
+  "state": "DRAFT",
+  "createdBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+  "updatedBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+  "createdDate": {
+    "$date": "2024-04-09T12:49:24.789Z"
+  },
+  "updatedDate": {
+    "$date": "2024-04-09T12:49:24.789Z"
+  },
+  "location": {
+    "address": "Pune",
+    "lat": 1.24,
+    "long": 1.24
+  },
+  "reservoirs": [
+    {
+      "name": "reservoir1",
+      "nutrientWaterReservoirCapacity": 500,
+      "phReservoirCapacity": 400,
+      "reservoirCapacity": 500,
+      "stockNutrientSolutionCapacity": 500,
+      "reservoirId": "re957ddbb0",
+      "createdBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+      "createdDate": {
+        "$date": "2024-04-09T12:49:24.789Z"
+      },
+      "updatedBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+      "updatedDate": {
+        "$date": "2024-04-09T12:49:24.789Z"
+      }
+    }
+  ],
+  "nutrient": {
+    "type": "3 Part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "2"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  },
+  "polyhouses": [
+    {
+      "structureExpectedLife": {
+        "$numberLong": "5"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "7"
+      },
+      "name": "polyhouse2",
+      "zones": [
+        {
+          "name": "zone1",
+          "systemType": "Trough system ",
+          "area": 100,
+          "growingArea": {
+            "area": 100,
+            "rowCount": {
+              "$numberLong": "50"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "20"
+            },
+            "plantSpacing": 5,
+            "rowSpacing": 5,
+            "wateringType": "Manual",
+            "wateringSchedule": "monday"
+          },
+          "zoneId": "znb32cd036",
+          "createdBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+          "createdDate": {
+            "$date": "2024-04-09T12:52:04.266Z"
+          },
+          "updatedBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+          "updatedDate": {
+            "$date": "2024-04-09T12:52:04.266Z"
+          }
+        }
+      ],
+      "nurseries": [
+        {
+          "name": "nursury",
+          "type": "Open(No humidity control)",
+          "area": 100,
+          "germinationType": "Tray with coco peat",
+          "seedCount": {
+            "$numberLong": "50"
+          },
+          "germinationArea": 100,
+          "wateringType": "Manual",
+          "wateringSchedule": "monday",
+          "nurseryId": "nu273463c0",
+          "createdBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+          "createdDate": {
+            "$date": "2024-04-09T12:52:04.269Z"
+          },
+          "updatedBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+          "updatedDate": {
+            "$date": "2024-04-09T12:52:04.269Z"
+          }
+        }
+      ],
+      "polyhouseId": "pl647f0c17",
+      "createdBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+      "createdDate": {
+        "$date": "2024-04-09T12:52:04.266Z"
+      },
+      "updatedBy": "a1737d8a-70a1-709d-3202-49a0b592d96c",
+      "updatedDate": {
+        "$date": "2024-04-09T12:54:13.242Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "66192f45d6c86cd31fffbbbb"
+  },
+  "farmId": "fm6b51cc34",
+  "organisationId": "ord7b05ad6",
+  "name": "Farm1",
+  "area": 67,
+  "cultivableArea": 8,
+  "state": "DRAFT",
+  "createdBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+  "updatedBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+  "createdDate": {
+    "$date": "2024-04-12T12:55:33.964Z"
+  },
+  "updatedDate": {
+    "$date": "2024-04-12T12:57:06.725Z"
+  },
+  "location": {
+    "address": "Pune",
+    "lat": 1.24,
+    "long": 1.24
+  },
+  "reservoirs": [
+    {
+      "name": "Reserviors",
+      "nutrientWaterReservoirCapacity": 34,
+      "phReservoirCapacity": 76,
+      "reservoirCapacity": 56,
+      "stockNutrientSolutionCapacity": 76,
+      "reservoirId": "re962f1ffc",
+      "createdBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+      "createdDate": {
+        "$date": "2024-04-12T12:55:33.964Z"
+      },
+      "updatedBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+      "updatedDate": {
+        "$date": "2024-04-12T12:55:33.964Z"
+      }
+    }
+  ],
+  "nutrient": {
+    "type": "3 Part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "8"
+      },
+      "denominator": {
+        "$numberLong": "7"
+      }
+    }
+  },
+  "polyhouses": [
+    {
+      "structureExpectedLife": {
+        "$numberLong": "56"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "87"
+      },
+      "name": "Polyhouse2",
+      "zones": [
+        {
+          "name": "Zone",
+          "systemType": "Trough system ",
+          "area": 87,
+          "growingArea": {
+            "area": 76,
+            "rowCount": {
+              "$numberLong": "56"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "87"
+            },
+            "plantSpacing": 6,
+            "rowSpacing": 67,
+            "wateringType": "Automated",
+            "wateringSchedule": "87"
+          },
+          "zoneId": "zn4e406f18",
+          "createdBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+          "createdDate": {
+            "$date": "2024-04-12T12:56:47.177Z"
+          },
+          "updatedBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+          "updatedDate": {
+            "$date": "2024-04-12T13:30:45.395Z"
+          }
+        }
+      ],
+      "nurseries": [
+        {
+          "name": "Nursery",
+          "type": "Closed dome (Humidity control)",
+          "area": 45,
+          "germinationType": "Tray with coco peat",
+          "seedCount": {
+            "$numberLong": "7654"
+          },
+          "germinationArea": 76,
+          "wateringType": "Automated",
+          "wateringSchedule": "767",
+          "nurseryId": "nu68a3f04f",
+          "createdBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+          "createdDate": {
+            "$date": "2024-04-12T12:56:47.178Z"
+          },
+          "updatedBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+          "updatedDate": {
+            "$date": "2024-04-12T13:30:53.976Z"
+          }
+        }
+      ],
+      "polyhouseId": "pl34b6c371",
+      "createdBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+      "createdDate": {
+        "$date": "2024-04-12T12:56:47.177Z"
+      },
+      "updatedBy": "f1132dea-0031-7035-7450-5b5f0e3f5bd7",
+      "updatedDate": {
+        "$date": "2024-04-12T12:57:22.796Z"
+      }
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6703e59d9d3230e383b05cbf"
+  },
+  "farmId": "fm984fdbb2",
+  "organisationId": "or6d36a870",
+  "name": "Test Farm",
+  "area": 200,
+  "cultivableArea": 23,
+  "state": "DRAFT",
+  "createdBy": "51e3cd1a-6011-70e5-74a7-e7db28c30760",
+  "updatedBy": "51e3cd1a-6011-70e5-74a7-e7db28c30760",
+  "createdDate": {
+    "$date": "2024-10-07T13:43:57.627Z"
+  },
+  "updatedDate": {
+    "$date": "2024-10-07T13:43:57.628Z"
+  },
+  "location": {
+    "address": "New Airport Rd, Pune International Airport Area, Lohegaon, Pune, Maharashtra 411032, India",
+    "lat": 18.579343,
+    "long": 73.9089168
+  },
+  "nutrient": {
+    "type": "2 part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "3"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  }
+},
+{
+  "_id": {
+    "$oid": "67401c279e3c27a8ce5ace1d"
+  },
+  "farmId": "fm22049822",
+  "organisationId": "or02de7ab8",
+  "name": "dummy farm",
+  "area": 1000,
+  "cultivableArea": 1000,
+  "state": "DRAFT",
+  "createdBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+  "updatedBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+  "createdDate": {
+    "$date": "2024-11-22T05:52:37.240Z"
+  },
+  "updatedDate": {
+    "$date": "2024-11-22T05:52:37.240Z"
+  },
+  "location": {
+    "address": "Bhilwara, Rajasthan, India",
+    "lat": 25.3407388,
+    "long": 74.63131829999999
+  },
+  "nutrient": {
+    "type": "2 part mix",
+    "dilutionRatio": {
+      "numerator": {
+        "$numberLong": "2"
+      },
+      "denominator": {
+        "$numberLong": "3"
+      }
+    }
+  },
+  "device": {
+    "deviceId": "dved9384f5",
+    "name": "System generated device",
+    "description": "System generated default device for manual entry",
+    "state": "DRAFT"
+  },
+  "polyhouses": [
+    {
+      "name": "Polyhouse1",
+      "structureExpectedLife": {
+        "$numberLong": "5"
+      },
+      "plasticExpectedLife": {
+        "$numberLong": "5"
+      },
+      "polyhouseType": "Naturally ventilated",
+      "climateContol": "manual",
+      "polyhouseArea": {
+        "$numberLong": "1000"
+      },
+      "gutterHeight": {
+        "$numberLong": "5"
+      },
+      "topHeight": {
+        "$numberLong": "20"
+      },
+      "acfNumber": {
+        "$numberLong": "4"
+      },
+      "dosingUnilateral": "manual",
+      "externalWeatherMonitoringSystem": true,
+      "sideVentilation": true,
+      "polyhouseId": "ple3f9eeed",
+      "createdBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+      "createdDate": {
+        "$date": "2024-11-22T06:03:41.933Z"
+      },
+      "updatedBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+      "updatedDate": {
+        "$date": "2024-11-22T06:03:41.933Z"
+      },
+      "zones": [
+        {
+          "name": "zone1",
+          "systemType": "NFT system",
+          "area": 1000,
+          "growingArea": {
+            "area": 1000,
+            "rowCount": {
+              "$numberLong": "5"
+            },
+            "plantCountPerRow": {
+              "$numberLong": "5"
+            },
+            "nutrientDosing": "Manual",
+            "plantSpacing": 5,
+            "rowSpacing": 5,
+            "wateringType": "Manual"
+          },
+          "zoneId": "zn10a47d9c",
+          "createdBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+          "createdDate": {
+            "$date": "2024-11-25T04:44:55.788Z"
+          },
+          "updatedBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+          "updatedDate": {
+            "$date": "2024-11-25T04:44:55.788Z"
+          }
+        }
+      ],
+      "nurseries": [
+        {
+          "name": "Nursery 1",
+          "type": "Open (no humidity control)",
+          "area": 100,
+          "germinationType": "Tray with coco peat",
+          "germinationArea": null,
+          "wateringType": "Manual",
+          "nurseryId": "nubba8b020",
+          "createdBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+          "createdDate": {
+            "$date": "2024-11-25T04:45:23.287Z"
+          },
+          "updatedBy": "71b3fdfa-f011-70b6-85da-a86763c7290a",
+          "updatedDate": {
+            "$date": "2024-11-25T04:45:23.287Z"
+          }
+        }
+      ]
+    }
+  ]
+}]

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+  <defs>
+    <linearGradient id="fieldGradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8BC34A" />
+      <stop offset="100%" stop-color="#689F38" />
+    </linearGradient>
+    <linearGradient id="fieldGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7CB342" />
+      <stop offset="100%" stop-color="#558B2F" />
+    </linearGradient>
+    <linearGradient id="soilGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63" />
+      <stop offset="100%" stop-color="#6D4C41" />
+    </linearGradient>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4FC3F7" />
+      <stop offset="100%" stop-color="#039BE5" />
+    </linearGradient>
+    <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784" />
+      <stop offset="100%" stop-color="#66BB6A" />
+    </linearGradient>
+    
+    <!-- Create clipping paths for each field -->
+    <clipPath id="field1Clip">
+      <rect x="15" y="15" width="30" height="30" />
+    </clipPath>
+    <clipPath id="field2Clip">
+      <rect x="55" y="15" width="30" height="30" />
+    </clipPath>
+    <clipPath id="field3Clip">
+      <rect x="15" y="55" width="30" height="30" />
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+    }
+    @keyframes wave {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-1px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes ripple {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+    .farm-boundary {
+      fill: url(#borderGradient);
+      stroke: #388E3C;
+      stroke-width: 2;
+      animation: pulse 8s ease-in-out infinite;
+      transform-origin: center;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.2));
+    }
+    .crop-row {
+      animation: wave 3s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .crop-row:nth-child(odd) {
+      animation-delay: 0.5s;
+    }
+    .crop-row:nth-child(even) {
+      animation-delay: 1s;
+    }
+    .water {
+      animation: ripple 4s ease-in-out infinite;
+      transform-origin: center;
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.15));
+    }
+  </style>
+  
+  <!-- Farm boundary -->
+  <rect class="farm-boundary" x="10" y="10" width="80" height="80" rx="3" ry="3" />
+  
+  <!-- Field 1 - Horizontal crop rows (top-left) -->
+  <g>
+    <rect x="15" y="15" width="30" height="30" fill="url(#soilGradient)" />
+    <g clip-path="url(#field1Clip)">
+      <rect class="crop-row" x="15" y="17" width="30" height="5" fill="url(#fieldGradient1)" />
+      <rect class="crop-row" x="15" y="24" width="30" height="5" fill="url(#fieldGradient1)" />
+      <rect class="crop-row" x="15" y="31" width="30" height="5" fill="url(#fieldGradient1)" />
+      <rect class="crop-row" x="15" y="38" width="30" height="5" fill="url(#fieldGradient1)" />
+    </g>
+  </g>
+  
+  <!-- Field 2 - Vertical crop rows (top-right) -->
+  <g>
+    <rect x="55" y="15" width="30" height="30" fill="url(#soilGradient)" />
+    <g clip-path="url(#field2Clip)">
+      <rect class="crop-row" x="57" y="15" width="5" height="30" fill="url(#fieldGradient2)" />
+      <rect class="crop-row" x="64" y="15" width="5" height="30" fill="url(#fieldGradient2)" />
+      <rect class="crop-row" x="71" y="15" width="5" height="30" fill="url(#fieldGradient2)" />
+      <rect class="crop-row" x="78" y="15" width="5" height="30" fill="url(#fieldGradient2)" />
+    </g>
+  </g>
+  
+  <!-- Field 3 - Bottom-left field with horizontal green strips -->
+  <g>
+    <rect x="15" y="55" width="30" height="30" fill="url(#soilGradient)" />
+    <g clip-path="url(#field3Clip)">
+      <rect class="crop-row" x="15" y="57" width="30" height="5" fill="url(#fieldGradient1)" />
+      <rect class="crop-row" x="15" y="64" width="30" height="5" fill="url(#fieldGradient1)" />
+      <rect class="crop-row" x="15" y="71" width="30" height="5" fill="url(#fieldGradient1)" />
+      <rect class="crop-row" x="15" y="78" width="30" height="5" fill="url(#fieldGradient1)" />
+    </g>
+  </g>
+  
+  <!-- Water reservoir (bottom-right) -->
+  <rect class="water" x="55" y="55" width="30" height="30" rx="3" ry="3" fill="url(#waterGradient)" />
+  
+  <!-- Farm roads -->
+  <path d="M50,10 L50,90 M10,50 L90,50" stroke="#E0E0E0" stroke-width="2" />
+  
+  <!-- Farm buildings (center) -->
+  <rect x="42" y="42" width="7" height="7" fill="#F44336" stroke="#D32F2F" stroke-width="1" rx="1" ry="1" />
+  <rect x="52" y="42" width="7" height="7" fill="#F44336" stroke="#D32F2F" stroke-width="1" rx="1" ry="1" />
+</svg>

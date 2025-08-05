@@ -1,0 +1,119 @@
+version: '3.8'
+
+services:
+  # MongoDB for your NestJS application data
+  mongodb:
+    image: mongo:latest
+    container_name: growloc_mongodb
+    ports:
+      - "27018:27017" # Different port to avoid conflicts
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - growloc-opal-network
+
+  # PostgreSQL for OPAL broadcast channel
+  broadcast_channel:
+    image: postgres:13
+    container_name: growloc_broadcast_channel
+    ports:
+      - "5433:5432" # Different port to avoid conflicts
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - growloc-opal-network
+
+  # OPAL Server - Manages your Cedar policies
+  opal_server:
+    image: permitio/opal-server:latest
+    container_name: growloc_opal_server
+    ports:
+      - "7003:7002" # Different port to avoid conflicts
+    environment:
+      OPAL_BROADCAST_URI: postgres://postgres:postgres@broadcast_channel:5432/postgres
+      UVICORN_NUM_WORKERS: 2
+      # Disable git-based policy loading completely
+      OPAL_POLICY_REPO_URL: ""
+      OPAL_POLICY_REPO_BRANCH: ""
+      OPAL_POLICY_REPO_TOKEN: ""
+      OPAL_LOG_LEVEL: DEBUG
+      # Data sources - where OPAL gets organization/user data
+      OPAL_DATA_CONFIG_SOURCES: |
+        {
+          "config": {
+            "entries": [
+              {
+                "url": "file://opal/data/entities.json",
+                "config": {
+                  "driver": "FileDataFetcher"
+                },
+                "topics": ["policy_data"],
+                "dst_path": "/entities"
+              }
+            ]
+          }
+        }
+      # Policy store configuration
+      OPAL_POLICY_STORE_TYPE: CEDAR
+      OPAL_POLICY_STORE_URL: http://cedar_agent:8180
+      # Local policy configuration
+      OPAL_POLICY_BUNDLE_SERVER_URL: ""
+      OPAL_POLICY_BUNDLE_SERVER_TOKEN: ""
+    depends_on:
+      - broadcast_channel
+      - cedar_agent
+    volumes:
+      - ./opal/policies:/opal/policies
+      - ./opal/data:/opal/data
+      - ./opal/schemas:/opal/schemas
+    networks:
+      - growloc-opal-network
+
+  # Cedar Agent - This evaluates your Cedar policies
+  cedar_agent:
+    image: permitio/cedar-agent:latest
+    container_name: growloc_cedar_agent
+    ports:
+      - "8182:8180" # This is where your NestJS app will connect
+    environment:
+      CEDAR_LOG_LEVEL: debug
+    networks:
+      - growloc-opal-network
+
+  # OPAL Client - Connects everything together
+  opal_client:
+    image: permitio/opal-client:latest
+    container_name: growloc_opal_client
+    ports:
+      - "7001:7000"
+    environment:
+      OPAL_SERVER_URL: http://opal_server:7002
+      OPAL_CLIENT_CALLBACK_URL: http://opal_client:7000
+      OPAL_INLINE_OPA_ENABLED: false
+      OPAL_POLICY_STORE_TYPE: CEDAR
+      OPAL_POLICY_STORE_URL: http://cedar_agent:8180
+      OPAL_LOG_FORMAT_INCLUDE_PID: true
+      OPAL_LOG_LEVEL: DEBUG
+      OPAL_DATA_CALLBACK_DEFAULT_POLICY_STORE_URL: http://cedar_agent:8180
+    depends_on:
+      - opal_server
+      - cedar_agent
+    networks:
+      - growloc-opal-network
+    entrypoint: [ "/bin/bash", "-c" ]
+    command: [ "sleep 20 && python -m opal_client.main" ]
+
+networks:
+  growloc-opal-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+  postgres_data:

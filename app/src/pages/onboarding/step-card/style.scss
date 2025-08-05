@@ -1,0 +1,66 @@
+@import "../../../assets/styles/mixins.scss";
+
+.step-container {
+  &.open {
+    .step-header-container {
+      background-color: rgba(var(--primary), 0.1);
+      box-shadow: none;
+    }
+    .step-content {
+      display: block;
+    }
+  }
+
+  .step-header-container {
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 8px;
+    padding: 10px 15px;
+    .step-header {
+      display: flex;
+      border-radius: 4px;
+      gap: 15px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+
+      .inside-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .change-btn {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .step-number {
+        height: 30px;
+        width: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(var(--primary-rgb), 0.1);
+        border-radius: 4px;
+        color: var(--primary);
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+
+    .details {
+      margin-left: 47px;
+      margin-top: 10px;
+    }
+  }
+
+  .step-content {
+    padding: 10px 15px;
+    display: none;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 4px 8px;
+
+    .btn-container {
+      width: 100px;
+      margin-left: auto;
+      margin-top: 25px;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="28" height="28">
+  <defs>
+    <linearGradient id="containerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7E57C2" />
+      <stop offset="100%" stop-color="#673AB7" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <style>
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.98); opacity: 0.9; }
+      50% { transform: scale(1.02); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes bubble {
+      0% { transform: translateY(0); opacity: 0.7; }
+      100% { transform: translateY(-15px); opacity: 0; }
+    }
+    .container {
+      fill: url(#containerGradient);
+      stroke: #5E35B1;
+      stroke-width: 2;
+      filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.2));
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .particle {
+      fill: #E8EAF6;
+      animation: float 3s ease-in-out infinite;
+    }
+    .particle:nth-child(odd) {
+      animation-delay: 0.5s;
+    }
+    .particle:nth-child(even) {
+      animation-delay: 1.5s;
+    }
+    .particle:nth-child(3n) {
+      animation-delay: 1s;
+    }
+    .bubble {
+      fill: #E8EAF6;
+      animation: bubble 4s ease-in-out infinite;
+    }
+    .bubble:nth-child(2) {
+      animation-delay: 1s;
+    }
+    .bubble:nth-child(3) {
+      animation-delay: 2s;
+    }
+    .bubble:nth-child(4) {
+      animation-delay: 3s;
+    }
+    .letter {
+      fill: white;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      font-size: 45px;
+      filter: url(#glow);
+    }
+  </style>
+  
+  <!-- Nutrient container -->
+  <rect class="container" x="15" y="15" width="70" height="70" rx="12" ry="12" />
+  
+  <!-- Nutrient particles - more white dots strategically placed -->
+  <circle class="particle" cx="30" cy="30" r="2.5" />
+  <circle class="particle" cx="70" cy="30" r="2.5" />
+  <circle class="particle" cx="30" cy="70" r="2.5" />
+  <circle class="particle" cx="70" cy="70" r="2.5" />
+  
+  <circle class="particle" cx="40" cy="25" r="2" />
+  <circle class="particle" cx="60" cy="25" r="2" />
+  <circle class="particle" cx="25" cy="40" r="2" />
+  <circle class="particle" cx="25" cy="60" r="2" />
+  <circle class="particle" cx="75" cy="40" r="2" />
+  <circle class="particle" cx="75" cy="60" r="2" />
+  <circle class="particle" cx="40" cy="75" r="2" />
+  <circle class="particle" cx="60" cy="75" r="2" />
+  
+  <circle class="particle" cx="50" cy="25" r="1.5" />
+  <circle class="particle" cx="25" cy="50" r="1.5" />
+  <circle class="particle" cx="75" cy="50" r="1.5" />
+  <circle class="particle" cx="50" cy="75" r="1.5" />
+  
+  <!-- Bubbles -->
+  <circle class="bubble" cx="35" cy="65" r="2" />
+  <circle class="bubble" cx="45" cy="65" r="2" />
+  <circle class="bubble" cx="55" cy="65" r="2" />
+  <circle class="bubble" cx="65" cy="65" r="2" />
+  
+  <!-- N label - now much bigger -->
+  <text class="letter" x="50" y="62" text-anchor="middle">N</text>
+</svg>
